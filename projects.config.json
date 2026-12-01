@@ -1,0 +1,51 @@
+{
+  "owner": "PlutonicSauce",
+  "publish": "pull-request",
+  "featured": [
+    "PlutonicSauce/Clayzer",
+    "FluffyCube9343/not-an-insider-just-lucky",
+    "saumitg26/MissionPay-Guard"
+  ],
+  "repositories": {
+    "PlutonicSauce/Outage-Receipt": {
+      "include": true,
+      "order": 10,
+      "title": "Outage Receipt",
+      "description": "A Mac power recorder and browser tool that compare when devices returned to external power with a reported restoration time.",
+      "lockDescription": true,
+      "technologies": ["Swift", "TypeScript", "Vite"]
+    },
+    "PlutonicSauce/second-sun": {
+      "include": true,
+      "order": 20,
+      "title": "Second Sun",
+      "description": "A scheduling prototype for shared light rooms. It compares how different booking policies divide access when the power budget drops.",
+      "lockDescription": true,
+      "technologies": ["TypeScript", "React", "Vite"]
+    },
+    "PlutonicSauce/chronicle": {
+      "include": true,
+      "order": 30,
+      "title": "Chronicle",
+      "description": "A searchable engineering memory for coding agents that links decisions, rejected approaches, and the changes that followed.",
+      "lockDescription": true,
+      "technologies": ["Python", "FastAPI", "CockroachDB", "Next.js"]
+    },
+    "PlutonicSauce/reel-ledger": {
+      "include": true,
+      "order": 40,
+      "title": "Reel Ledger",
+      "description": "A tool that checks video and captions against delivery specs and rights contracts, then traces each check back to its source clause.",
+      "lockDescription": true,
+      "technologies": ["Python", "Gemini", "FFmpeg"]
+    },
+    "PlutonicSauce/churn-ml-pipeline": {
+      "include": true,
+      "order": 50,
+      "title": "Churn Prediction Pipeline",
+      "description": "A telecom churn project that takes customer records through feature engineering and model training to a prediction API.",
+      "lockDescription": true,
+      "technologies": ["Python", "LightGBM", "MLflow", "FastAPI"]
+    }
+  }
+}
