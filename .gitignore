@@ -109,3 +109,5 @@ sftp-config.json
 # used when testing in local machine
 # $ jekyll serve
 _site/
+
+.portfolio-cache/
