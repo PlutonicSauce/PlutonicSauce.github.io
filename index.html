@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131513">
+  <meta name="theme-color" content="#f9f8f4">
   <meta name="description" content="Seshank Mallireddigari, a computer science student at George Mason University. Selected engineering projects, experiments, and résumé.">
   <meta property="og:title" content="Seshank Mallireddigari — Portfolio">
   <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
   <title>Seshank Mallireddigari — Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/wake/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/wake/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" type="module"></script>
 </head>
@@ -17,66 +17,52 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="wordmark" href="#home" aria-label="SM. — Seshank, home">
-        <svg width="29" height="26" viewBox="0 0 29 26" aria-hidden="true"><path d="M2 24 11 2m-2 0h12l-8 22h12l2-6M2 24h10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-        <span>SM<span class="accent">.</span></span>
-      </a>
+      <a class="wordmark" href="#home">Seshank</a>
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#projects">Work</a>
-        <a href="#about">About</a>
         <a href="#other-projects">Archive</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-resume" href="./resume.html">Résumé <span aria-hidden="true">↗</span></a>
+      <a class="header-resume" href="./resume.html">Résumé</a>
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Primary">
           <a href="#projects">Work</a>
-          <a href="#about">About</a>
           <a href="#other-projects">Archive</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
       </details>
     </div>
   </header>
   <main id="main">
-    <section class="hero frame" id="home" aria-labelledby="hero-title">
-      <div class="hero-scene" data-scene data-view="surface">
-        <div class="plate-stack">
-          <img class="surface-plate" src="./assets/wake/surface.webp" width="1240" height="860" alt="" fetchpriority="high">
-          <img class="thermal-plate" src="./assets/wake/thermal.webp" width="1240" height="860" alt="" decoding="async" loading="lazy">
-          <canvas aria-hidden="true"></canvas>
-        </div>
-        <div class="scene-controls">
-          <span class="mono scene-name">Wake study <span class="scene-guide" hidden>· <span class="pointer-instruction">Move to disturb the flow</span><span class="touch-instruction">Tap to disturb the flow</span></span></span>
-          <button type="button" data-view-toggle hidden aria-pressed="false">Thermal view <span aria-hidden="true"></span></button>
-        </div>
-      </div>
-      <div class="hero-copy">
-        <p class="mono hero-label">Engineering portfolio</p>
-        <h1 id="hero-title"><span>Seshank</span>
-          <span>Mallireddigari<span class="hero-period">.</span></span></h1>
-        <p class="hero-note">Computer science student at George Mason University. I build tools for making better decisions.</p>
-        <a class="hero-link" href="#projects">Explore the work <span aria-hidden="true">↓</span></a>
+    <section class="intro frame" id="home" aria-labelledby="intro-title">
+      <h1 id="intro-title">Seshank Mallireddigari</h1>
+      <div class="intro-copy">
+        <p>I study computer science at George Mason University. Here’s what I’ve been building.</p>
       </div>
     </section>
 
     <section class="work light" id="projects" aria-labelledby="projects-title">
       <div class="frame">
         <div class="section-heading">
-          <h2 id="projects-title">Selected work<span class="accent">.</span></h2>
-          <p>Three projects on how software can make decisions easier to inspect.</p>
+          <h2 id="projects-title">Selected work</h2>
         </div>
 
         <article class="project-card project-lead" id="clayzer" aria-labelledby="clayzer-title">
           <div class="project-info">
-            <p class="mono project-meta">Geospatial AI <span>Nov 2026</span></p>
-            <h3 id="clayzer-title">Clayzer</h3>
-            <p class="project-description">A geospatial AI evaluation platform that checks whether descriptions of aerial imagery are supported by independent reference data.</p>
-            <p class="project-fact">First place overall · AWS Breaking Barriers Hackathon</p>
-            <ul class="tech-list" role="list" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Amazon Bedrock</li><li>AWS</li></ul>
-            <div class="project-actions"><a href="#clayzer-product">Walk through the product <span aria-hidden="true">↓</span></a><a href="https://github.com/PlutonicSauce/Clayzer">Project repository <span aria-hidden="true">↗</span></a></div>
-            <details><summary>Behind the build</summary><div class="project-details"><p>Built with a six-person team for the Clay Earth Dataset Foundry track at the AWS Breaking Barriers Hackathon in Washington, DC.</p><p>I contributed to caption scoring, evidence-aware reports, offline replay, and the accessible public interface. The evaluation distinguishes supported, contradicted, and unverifiable claims.</p></div></details>
+            <div class="project-overview">
+              <p class="project-meta">Geospatial AI <span>Nov 2026</span></p>
+              <h3 id="clayzer-title">Clayzer</h3>
+              <p class="project-description">A geospatial AI evaluation platform that checks whether descriptions of aerial imagery are supported by independent reference data.</p>
+            </div>
+            <div class="project-notes">
+              <p class="project-fact">First place overall · AWS Breaking Barriers Hackathon</p>
+              <ul class="tech-list" role="list" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Amazon Bedrock</li><li>AWS</li></ul>
+              <div class="project-actions"><a href="#clayzer-product">Walk through the product</a><a href="https://github.com/PlutonicSauce/Clayzer">Project repository</a></div>
+              <details><summary>Behind the build</summary><div class="project-details"><p>Built with a six-person team for the Clay Earth Dataset Foundry track at the AWS Breaking Barriers Hackathon in Washington, DC.</p><p>I contributed to caption scoring, evidence-aware reports, offline replay, and the accessible public interface. The evaluation distinguishes supported, contradicted, and unverifiable claims.</p></div></details>
+            </div>
           </div>
           <section class="clayzer-walkthrough" id="clayzer-product" aria-labelledby="clayzer-product-title" data-clayzer-walkthrough>
             <div class="clayzer-walkthrough-header">
@@ -139,7 +125,7 @@
                   <div><dt>Coverage <span>0.60 → 0.35</span></dt><dd>How much of the known reference evidence the captions included.</dd></div>
                 </dl>
                 <p class="clayzer-experiment">In this separate experiment, a prompt for shorter captions missed known features, including wind turbines. The candidate failed the gate.</p>
-                <a href="https://github.com/PlutonicSauce/Clayzer/blob/bfd21c6/demo/stories.toml">Read the recorded examples <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/PlutonicSauce/Clayzer/blob/bfd21c6/demo/stories.toml">Read the recorded examples</a>
               </div>
             </section>
           </section>
@@ -151,11 +137,11 @@
             <figcaption>Trade evaluation and audit flow</figcaption>
           </figure>
           <div class="project-info">
-            <p class="mono project-meta">Fintech <span>Prototype</span></p>
+            <p class="project-meta">Fintech <span>Prototype</span></p>
             <h3 id="insider-title">Not An Insider<br>(Just Lucky)</h3>
             <p class="project-description">A prediction-market prototype that checks identity and conflicts of interest before a trade goes through, then records every decision in an auditable trail.</p>
             <ul class="tech-list" role="list" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>GoDaddy ANS</li></ul>
-            <div class="project-actions"><a href="https://github.com/FluffyCube9343/not-an-insider-just-lucky">Project repository <span aria-hidden="true">↗</span></a></div>
+            <div class="project-actions"><a href="https://github.com/FluffyCube9343/not-an-insider-just-lucky">Project repository</a></div>
             <details><summary>Behind the build</summary><div class="project-details"><p>Browser-signed trades pass through signature, replay, identity, affiliation, balance, and timing checks. Decisions are recorded in a hash-chained audit log, including blocked attempts.</p><p>The demo combines GoDaddy’s Agent Name Service, Capital One’s Nessie sandbox, and Supabase. Affiliation checks rely on declared information.</p></div></details>
           </div>
         </article>
@@ -166,30 +152,14 @@
             <figcaption>Payment operations dashboard · Mock data <a class="figure-link" href="./assets/wake/missionpay.webp">View full screenshot</a></figcaption>
           </figure>
           <div class="project-info">
-            <p class="mono project-meta">Govtech <span>UI prototype</span></p>
+            <p class="project-meta">Govtech <span>UI prototype</span></p>
             <h3 id="missionpay-title">MissionPay Guard</h3>
             <p class="project-description">A payment-review interface that brings document intake, extraction review, risk checks, and approval workflows into one workspace.</p>
             <ul class="tech-list" role="list" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li></ul>
-            <div class="project-actions"><a href="https://github.com/saumitg26/MissionPay-Guard">Project repository <span aria-hidden="true">↗</span></a></div>
+            <div class="project-actions"><a href="https://github.com/saumitg26/MissionPay-Guard">Project repository</a></div>
             <details><summary>Behind the build</summary><div class="project-details"><p>The interface follows a payment case from intake through extraction, packet conversion, risk review, and approval. It includes dashboards and audit-review screens.</p><p>The featured repository contains a frontend prototype with mock data. Its design-to-data specification maps the screens to planned backend integrations.</p></div></details>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="frame about-inner">
-        <div class="about-copy">
-          <h2 id="about-title">About me<span class="accent">.</span></h2>
-          <p>I’m studying computer science and data analytics at George Mason. I like following a system from its inputs to the decisions people actually see.</p>
-          <p>I’ve also run race control in a sim racing lounge and taught hands-on STEM classes. Away from a screen, I’m drawn to cars, aviation, and photography.</p>
-          <a class="inline-link" href="./resume.html">Read my résumé <span aria-hidden="true">↗</span></a>
-        </div>
-        <dl class="about-record">
-          <div><dt>Education</dt><dd><strong>George Mason University</strong><span>Computer Science · Data Analytics minor</span></dd></div>
-          <div><dt>Experience</dt><dd><strong>Virtu Motorsport</strong><span>Simulator setup and race control</span></dd></div>
-          <div><dt>Recognition</dt><dd><strong>AWS Breaking Barriers</strong><span>First place overall with the Clayzer team</span></dd></div>
-        </dl>
       </div>
     </section>
 
@@ -197,27 +167,26 @@
       <!-- other-projects:start -->
       <section class="other-projects frame" id="other-projects" aria-labelledby="other-projects-title">
         <div class="section-heading">
-          <h2 id="other-projects-title">Project archive<span class="accent">.</span></h2>
-          <p>More builds and experiments from my GitHub.</p>
+          <h2 id="other-projects-title">Project archive</h2>
         </div>
         <ol aria-label="Other projects" role="list">
           <li>
             <h3>Outage Receipt</h3>
             <p>A Mac power recorder and browser tool that compare when devices returned to external power with a reported restoration time.</p>
             <p class="other-meta">2026 · Swift · TypeScript · Vite</p>
-            <div class="other-links"><a href="https://github.com/PlutonicSauce/Outage-Receipt" aria-label="GitHub for Outage Receipt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://outage-receipt.vercel.app/" aria-label="Live demo for Outage Receipt" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a></div>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/Outage-Receipt" aria-label="GitHub for Outage Receipt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://outage-receipt.vercel.app/" aria-label="Live demo for Outage Receipt" target="_blank" rel="noopener noreferrer">Live demo</a></div>
           </li>
           <li>
             <h3>Second Sun</h3>
             <p>A scheduling prototype for shared light rooms. It compares how different booking policies divide access when the power budget drops.</p>
             <p class="other-meta">2026 · TypeScript · React · Vite</p>
-            <div class="other-links"><a href="https://github.com/PlutonicSauce/second-sun" aria-label="GitHub for Second Sun" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://second-sun-rho.vercel.app/" aria-label="Live demo for Second Sun" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a></div>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/second-sun" aria-label="GitHub for Second Sun" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://second-sun-rho.vercel.app/" aria-label="Live demo for Second Sun" target="_blank" rel="noopener noreferrer">Live demo</a></div>
           </li>
           <li>
             <h3>Chronicle</h3>
             <p>A searchable engineering memory for coding agents that links decisions, rejected approaches, and the changes that followed.</p>
             <p class="other-meta">2026 · Python · FastAPI · CockroachDB · Next.js</p>
-            <div class="other-links"><a href="https://github.com/PlutonicSauce/chronicle" aria-label="GitHub for Chronicle" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/chronicle" aria-label="GitHub for Chronicle" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </li>
         </ol>
         <details>
@@ -227,39 +196,72 @@
             <h3>Reel Ledger</h3>
             <p>A tool that checks video and captions against delivery specs and rights contracts, then traces each check back to its source clause.</p>
             <p class="other-meta">2026 · Python · Gemini · FFmpeg</p>
-            <div class="other-links"><a href="https://github.com/PlutonicSauce/reel-ledger" aria-label="GitHub for Reel Ledger" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/reel-ledger" aria-label="GitHub for Reel Ledger" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </li>
           <li>
             <h3>Churn Prediction Pipeline</h3>
             <p>A telecom churn project that takes customer records through feature engineering and model training to a prediction API.</p>
             <p class="other-meta">2026 · Python · LightGBM · MLflow · FastAPI</p>
-            <div class="other-links"><a href="https://github.com/PlutonicSauce/churn-ml-pipeline" aria-label="GitHub for Churn Prediction Pipeline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/churn-ml-pipeline" aria-label="GitHub for Churn Prediction Pipeline" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </li>
           </ol>
         </details>
-        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories <span aria-hidden="true">↗</span></a>
+        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories</a>
       </section>
       <!-- other-projects:end -->
     </div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="frame about-inner">
+        <div class="about-copy">
+          <h2 id="about-title">About</h2>
+          <p>I study computer science with a minor in data analytics. My projects have taken me into geospatial evaluation, payment review, and web accessibility.</p>
+          <p>I’ve also run race control in a sim racing lounge and taught hands-on STEM classes. Away from a screen, I’m drawn to cars, aviation, and photography.</p>
+          <a class="inline-link" href="./resume.html">Read my résumé</a>
+        </div>
+        <dl class="about-record">
+          <div><dt>Education</dt><dd><strong>George Mason University</strong><span>Computer Science · Data Analytics minor</span></dd></div>
+          <div><dt>Experience</dt><dd><strong>Virtu Motorsport</strong><span>Simulator setup and race control</span></dd></div>
+          <div><dt>Recognition</dt><dd><strong>AWS Breaking Barriers</strong><span>First place overall with the Clayzer team</span></dd></div>
+        </dl>
+      </div>
+      <div class="frame">
+        <details class="graphics-study" id="wake-study">
+          <summary>Wake Study <span>Interactive graphics experiment</span></summary>
+          <div class="study-scene" data-scene data-view="surface">
+            <div class="plate-stack">
+              <img class="surface-plate" src="./assets/wake/surface.webp" width="1240" height="860" alt="Curved metal form with fine streamlines around it" loading="lazy" decoding="async">
+              <img class="thermal-plate" src="./assets/wake/thermal.webp" width="1240" height="860" alt="" decoding="async" loading="lazy">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="scene-controls">
+              <span class="scene-name"><span class="scene-guide" hidden><span class="pointer-instruction">Move to disturb the flow</span><span class="touch-instruction">Tap to disturb the flow</span></span></span>
+              <button type="button" data-view-toggle hidden aria-pressed="false">Thermal view <span aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
   </main>
   <footer class="contact" id="contact">
     <div class="frame">
       <div class="contact-main">
         <div>
-          <h2>Let’s talk<span>.</span></h2>
+          <h2>Contact</h2>
           <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
           <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
           <span class="sr-only" data-copy-status role="status"></span>
         </div>
         <nav aria-label="Contact and profiles">
-          <a href="https://github.com/PlutonicSauce">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="./resume.html">Résumé <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
         </nav>
       </div>
       <div class="contact-end">
         <span>Seshank Mallireddigari</span>
-        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="#home">Back to top</a>
       </div>
     </div>
   </footer>

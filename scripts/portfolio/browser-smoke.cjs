@@ -9,6 +9,14 @@ async function dimensions(page) {
   assert.equal(viewport[0], viewport[1], 'page has horizontal overflow');
 }
 
+async function openStudy(page) {
+  const study = page.locator('#wake-study');
+  assert.equal(await study.getAttribute('open'), null);
+  assert.equal(await page.locator('[data-flow="ready"]').count(), 0);
+  await study.locator('summary').press('Enter');
+  await study.locator('.plate-stack').scrollIntoViewIfNeeded();
+}
+
 async function buttons(page) {
   const toggle = page.getByRole('button', { name: 'Thermal view' });
   await toggle.press('Enter');
@@ -44,7 +52,7 @@ async function clayzer(page, touch = false) {
 
 async function archive(page) {
   const section = page.locator('#other-projects');
-  assert.ok(await section.getByRole('heading', { name: 'Project archive.' }).isVisible());
+  assert.ok(await section.getByRole('heading', { name: 'Project archive' }).isVisible());
   const more = section.locator('summary');
   if (await more.count()) {
     await more.press('Enter');
@@ -83,6 +91,7 @@ async function main() {
   });
   try {
     await withPage(browser, { viewport: { width: 1440, height: 900 } }, async page => {
+      await openStudy(page);
       await page.locator('[data-flow="ready"]').waitFor();
       const box = await page.locator('.plate-stack').boundingBox();
       await page.mouse.move(box.x + box.width * .6, box.y + box.height * .4);
@@ -95,6 +104,7 @@ async function main() {
       assert.ok(await page.getByRole('button', { name: 'Print or save as PDF' }).isVisible());
     });
     await withPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+      await openStudy(page);
       await page.locator('[data-flow="ready"]').waitFor();
       const area = await page.locator('.plate-stack').boundingBox();
       await page.touchscreen.tap(area.x + area.width * .7, area.y + area.height * .5);
@@ -106,11 +116,13 @@ async function main() {
       await archive(page);
     });
     await withPage(browser, { viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' }, async page => {
+      await openStudy(page);
       assert.equal(await page.locator('[data-flow="ready"]').count(), 0);
       assert.equal(await page.locator('.scene-guide').isVisible(), false);
       await buttons(page);
     });
     await withPage(browser, { javaScriptEnabled: false }, async page => {
+      await openStudy(page);
       assert.ok(await page.locator('.surface-plate').isVisible());
       assert.ok(await page.locator('.project-card').first().getByRole('link', { name: 'Project repository' }).isVisible());
       assert.equal(await page.locator('[data-clayzer-panel]:visible').count(), 3);

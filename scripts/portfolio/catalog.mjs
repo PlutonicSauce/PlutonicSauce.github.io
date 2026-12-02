@@ -89,7 +89,7 @@ function projectRow(project) {
   const title = escape(project.title);
   const links = [['GitHub', project.github], ['Live demo', project.demo]].flatMap(([label, url]) => {
     const href = httpsUrl(url);
-    return href ? [`<a href="${escape(href)}" aria-label="${label} for ${title}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`] : [];
+    return href ? [`<a href="${escape(href)}" aria-label="${label} for ${title}" target="_blank" rel="noopener noreferrer">${label}</a>`] : [];
   });
   return [
     '          <li>',
@@ -108,8 +108,7 @@ export function renderCatalog(html, projects) {
   const section = [
     '      <section class="other-projects frame" id="other-projects" aria-labelledby="other-projects-title">',
     '        <div class="section-heading">',
-    '          <h2 id="other-projects-title">Project archive<span class="accent">.</span></h2>',
-    '          <p>More builds and experiments from my GitHub.</p>',
+    '          <h2 id="other-projects-title">Project archive</h2>',
     '        </div>',
     ...(rows.length ? [
       '        <ol aria-label="Other projects" role="list">',
@@ -124,7 +123,7 @@ export function renderCatalog(html, projects) {
       '          </ol>',
       '        </details>'
     ] : []),
-    '        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories <span aria-hidden="true">↗</span></a>',
+    '        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories</a>',
     '      </section>'
   ];
   const marker = / {6}<!-- other-projects:start -->[\s\S]*? {6}<!-- other-projects:end -->/g;
