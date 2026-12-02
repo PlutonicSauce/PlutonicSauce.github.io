@@ -69,25 +69,80 @@
         </div>
 
         <article class="project-card project-lead" id="clayzer" aria-labelledby="clayzer-title">
-          <figure class="project-figure aerial-figure">
-            <div class="aerial-media">
-              <img src="./assets/wake/clayzer.webp" alt="Rows of solar panels and service roads seen from above" width="1340" height="680" loading="lazy" decoding="async">
-              <div class="aerial-overlay" id="clayzer-evaluation" aria-hidden="true">
-                <p>How Clayzer checks a caption</p>
-                <ol><li>Generate a description from the image</li><li>Compare claims with independent reference data</li><li>Mark claims supported, contradicted, or unverifiable</li></ol>
-              </div>
-            </div>
-            <figcaption><span>USDA National Agriculture Imagery Program</span><button type="button" data-evaluation-toggle aria-controls="clayzer-evaluation" aria-expanded="false" hidden>Evaluation flow</button></figcaption>
-          </figure>
           <div class="project-info">
             <p class="mono project-meta">Geospatial AI <span>Nov 2026</span></p>
             <h3 id="clayzer-title">Clayzer</h3>
             <p class="project-description">A geospatial AI evaluation platform that checks whether descriptions of aerial imagery are supported by independent reference data.</p>
             <p class="project-fact">First place overall · AWS Breaking Barriers Hackathon</p>
             <ul class="tech-list" role="list" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Amazon Bedrock</li><li>AWS</li></ul>
-            <div class="project-actions"><a href="https://github.com/PlutonicSauce/Clayzer">Project repository <span aria-hidden="true">↗</span></a></div>
+            <div class="project-actions"><a href="#clayzer-product">Walk through the product <span aria-hidden="true">↓</span></a><a href="https://github.com/PlutonicSauce/Clayzer">Project repository <span aria-hidden="true">↗</span></a></div>
             <details><summary>Behind the build</summary><div class="project-details"><p>Built with a six-person team for the Clay Earth Dataset Foundry track at the AWS Breaking Barriers Hackathon in Washington, DC.</p><p>I contributed to caption scoring, evidence-aware reports, offline replay, and the accessible public interface. The evaluation distinguishes supported, contradicted, and unverifiable claims.</p></div></details>
           </div>
+          <section class="clayzer-walkthrough" id="clayzer-product" aria-labelledby="clayzer-product-title" data-clayzer-walkthrough>
+            <div class="clayzer-walkthrough-header">
+              <div>
+                <h4 id="clayzer-product-title">How Clayzer works</h4>
+                <p>Follow a recorded evaluation from aerial image to claim review, then see how Clayzer tests a change to the captioner.</p>
+              </div>
+              <div class="clayzer-tabs" role="tablist" aria-label="Clayzer walkthrough" hidden>
+                <button type="button" role="tab" id="clayzer-tab-case" aria-controls="clayzer-step-case" aria-selected="true">Case &amp; caption</button>
+                <button type="button" role="tab" id="clayzer-tab-claims" aria-controls="clayzer-step-claims" aria-selected="false" tabindex="-1">Claim review</button>
+                <button type="button" role="tab" id="clayzer-tab-compare" aria-controls="clayzer-step-compare" aria-selected="false" tabindex="-1">Batch comparison</button>
+              </div>
+            </div>
+
+            <section class="clayzer-panel" id="clayzer-step-case" data-clayzer-panel aria-labelledby="clayzer-case-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-case.webp" alt="Clayzer case view with an aerial image of greenhouse rows and a panel of independent reference labels" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Case view · USDA NAIP imagery</span>
+                  <a href="./assets/wake/clayzer-case.webp" aria-label="Full screenshot of Clayzer case">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h5 id="clayzer-case-title">Give the model just the image.</h5>
+                <p>A Case pairs an aerial image with independent reference labels. Nova Pro receives the image and writes a caption. Clayzer keeps the reference labels separate until scoring.</p>
+                <blockquote>“The image shows a large solar array in the northern part …”</blockquote>
+                <p>The bright rows in this Kern County image are greenhouses. The team picked this Case to test whether the model would mistake them for solar panels.</p>
+              </div>
+            </section>
+
+            <section class="clayzer-panel" id="clayzer-step-claims" data-clayzer-panel aria-labelledby="clayzer-claims-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-claims.webp" alt="Clayzer run report showing the solar-array claim marked contradicted, the road matched, and two unverifiable claims" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Run report · Greenhouse look-alike, repeat 1</span>
+                  <a href="./assets/wake/clayzer-claims.webp" aria-label="Full screenshot of Clayzer claim review">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h5 id="clayzer-claims-title">Score what the caption claims.</h5>
+                <p>Clayzer breaks the caption into claims and checks each one against the Case evidence.</p>
+                <dl class="clayzer-verdicts">
+                  <div><dt>Solar array <span>Contradicted</span></dt><dd>The Case explicitly records that solar panels are absent.</dd></div>
+                  <div><dt>Road <span>Supported</span></dt><dd>The road matches a reference label.</dd></div>
+                  <div><dt>Fields and vegetation <span>Unverifiable</span></dt><dd>The Case has no independent labels for either claim.</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <section class="clayzer-panel" id="clayzer-step-compare" data-clayzer-panel aria-labelledby="clayzer-compare-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-compare.webp" alt="Clayzer Compare view listing baseline and candidate scores and changes for a shorter-caption experiment" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Compare view · Shorter-caption experiment</span>
+                  <a href="./assets/wake/clayzer-compare.webp" aria-label="Full screenshot of Clayzer batch comparison">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h5 id="clayzer-compare-title">Check what a change costs.</h5>
+                <p>A Batch repeats the same Cases under one configuration. Compare shows how its scores move against the Baseline, and the regression gate checks those changes against the Baseline’s own run-to-run variation.</p>
+                <dl class="clayzer-verdicts">
+                  <div><dt>Correctness <span>0.59 → 0.96</span></dt><dd>How well the stated claims matched the reference evidence.</dd></div>
+                  <div><dt>Coverage <span>0.60 → 0.35</span></dt><dd>How much of the known reference evidence the captions included.</dd></div>
+                </dl>
+                <p class="clayzer-experiment">In this separate experiment, a prompt for shorter captions missed known features, including wind turbines. The candidate failed the gate.</p>
+                <a href="https://github.com/PlutonicSauce/Clayzer/blob/bfd21c6/demo/stories.toml">Read the recorded examples <span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+          </section>
         </article>
 
         <article class="project-card project-split" id="not-an-insider" aria-labelledby="insider-title">

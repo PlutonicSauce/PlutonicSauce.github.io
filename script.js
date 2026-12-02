@@ -102,13 +102,43 @@ if (copyEmail && navigator.clipboard) {
 document.querySelector('[data-print]')?.removeAttribute('hidden');
 document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
 
-const evaluationToggle = document.querySelector('[data-evaluation-toggle]');
-if (evaluationToggle) {
-  const overlay = document.getElementById(evaluationToggle.getAttribute('aria-controls'));
-  evaluationToggle.hidden = false;
-  evaluationToggle.addEventListener('click', () => {
-    const expanded = evaluationToggle.getAttribute('aria-expanded') === 'true';
-    overlay.setAttribute('aria-hidden', String(expanded));
-    evaluationToggle.setAttribute('aria-expanded', String(!expanded));
+const walkthrough = document.querySelector('[data-clayzer-walkthrough]');
+if (walkthrough) {
+  const tabList = walkthrough.querySelector('[role="tablist"]');
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function showStep(selected) {
+    tabs.forEach((tab, index) => {
+      const active = index === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[index].hidden = !active;
+    });
+  }
+
+  panels.forEach((panel, index) => {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[index].id);
   });
+  tabList.addEventListener('click', event => {
+    const selected = tabs.indexOf(event.target.closest('[role="tab"]'));
+    if (selected !== -1) showStep(selected);
+  });
+  tabList.addEventListener('keydown', event => {
+    const current = tabs.indexOf(event.target);
+    if (current === -1) return;
+    let next;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault();
+    showStep(next);
+    tabs[next].focus();
+  });
+
+  showStep(0);
+  tabList.hidden = false;
 }

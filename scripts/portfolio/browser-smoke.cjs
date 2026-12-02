@@ -16,13 +16,30 @@ async function buttons(page) {
   assert.equal(await page.locator('[data-scene]').getAttribute('data-view'), 'thermal');
   await toggle.press('Space');
   assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+}
 
-  const overlay = page.getByRole('button', { name: 'Evaluation flow' });
-  await overlay.press('Enter');
-  assert.equal(await overlay.getAttribute('aria-expanded'), 'true');
-  await page.getByText('How Clayzer checks a caption').waitFor();
-  await overlay.press('Space');
-  assert.equal(await overlay.getAttribute('aria-expanded'), 'false');
+async function clayzer(page, touch = false) {
+  const walkthrough = page.locator('#clayzer-product');
+  const first = walkthrough.getByRole('tab', { name: 'Case & caption' });
+  const claims = walkthrough.getByRole('tab', { name: 'Claim review' });
+  const compare = walkthrough.getByRole('tab', { name: 'Batch comparison' });
+  if (touch) await claims.tap();
+  else await first.press('ArrowRight');
+  assert.equal(await claims.getAttribute('aria-selected'), 'true');
+  assert.ok(await walkthrough.getByRole('tabpanel').getByText('Contradicted').isVisible());
+  assert.equal(await walkthrough.getByRole('tabpanel').count(), 1);
+  if (touch) await compare.tap();
+  else await claims.press('End');
+  assert.equal(await compare.getAttribute('aria-selected'), 'true');
+  assert.ok(await walkthrough.getByText('0.60 → 0.35').isVisible());
+  await compare.press('Home');
+  assert.equal(await first.getAttribute('aria-selected'), 'true');
+  for (const tab of [first, claims, compare]) {
+    await tab.click();
+    const picture = walkthrough.getByRole('tabpanel').locator('img');
+    await picture.scrollIntoViewIfNeeded();
+    await picture.evaluate(image => image.decode());
+  }
 }
 
 async function archive(page) {
@@ -71,6 +88,7 @@ async function main() {
       await page.mouse.move(box.x + box.width * .6, box.y + box.height * .4);
       await page.mouse.move(box.x + box.width * .77, box.y + box.height * .6, { steps: 12 });
       await buttons(page);
+      await clayzer(page);
       await archive(page);
       await page.goto(new URL('resume.html', site).href);
       assert.ok(await page.getByRole('heading', { name: 'Seshankkumar Mallireddigari' }).isVisible());
@@ -84,6 +102,7 @@ async function main() {
       await page.locator('.mobile-nav').getByRole('link', { name: 'Work' }).waitFor();
       await page.locator('.mobile-nav summary').press('Escape');
       assert.equal(await page.locator('.mobile-nav').getAttribute('open'), null);
+      await clayzer(page, true);
       await archive(page);
     });
     await withPage(browser, { viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' }, async page => {
@@ -94,6 +113,7 @@ async function main() {
     await withPage(browser, { javaScriptEnabled: false }, async page => {
       assert.ok(await page.locator('.surface-plate').isVisible());
       assert.ok(await page.locator('.project-card').first().getByRole('link', { name: 'Project repository' }).isVisible());
+      assert.equal(await page.locator('[data-clayzer-panel]:visible').count(), 3);
       await archive(page);
       assert.ok(await page.getByRole('link', { name: 'Résumé', exact: true }).first().isVisible());
     });
