@@ -176,10 +176,12 @@ test('model output is constrained and transport uses bounded structured output',
 test('static markup escapes catalog fields and leaves every featured card intact', async () => {
   const projects = JSON.parse(await readFile(new URL('../../projects.json', import.meta.url), 'utf8'));
   assert.equal(renderCatalog(html, projects), html);
+  assert.match(renderCatalog(html, []), /id="other-projects"/);
   const altered = [{ ...projects[0], title: '<Injected>', github: 'javascript:alert(1)' }];
-  const before = html.match(/<article class="project-card"[\s\S]*?<\/article>/g);
+  const before = html.match(/<article class="project-card[^"]*"[\s\S]*?<\/article>/g);
+  assert.equal(before.length, 3);
   const after = renderCatalog(html, altered);
-  assert.deepEqual(after.match(/<article class="project-card"[\s\S]*?<\/article>/g), before);
+  assert.deepEqual(after.match(/<article class="project-card[^"]*"[\s\S]*?<\/article>/g), before);
   assert.match(after, /&lt;Injected&gt;/);
   assert.doesNotMatch(after, /javascript:alert\(1\)|<summary>More projects/);
   const duplicate = await syncCatalog({

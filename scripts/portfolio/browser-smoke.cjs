@@ -1,0 +1,106 @@
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+
+const site = new URL(process.argv[2] || 'http://127.0.0.1:8794/');
+const ids = ['clayzer', 'not-an-insider', 'missionpay'];
+
+async function dimensions(page) {
+  const viewport = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  assert.equal(viewport[0], viewport[1], 'page has horizontal overflow');
+}
+
+async function buttons(page) {
+  const toggle = page.getByRole('button', { name: 'Thermal view' });
+  await toggle.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-scene]').getAttribute('data-view'), 'thermal');
+  await toggle.press('Space');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+
+  const overlay = page.getByRole('button', { name: 'Evaluation flow' });
+  await overlay.press('Enter');
+  assert.equal(await overlay.getAttribute('aria-expanded'), 'true');
+  await page.getByText('How Clayzer checks a caption').waitFor();
+  await overlay.press('Space');
+  assert.equal(await overlay.getAttribute('aria-expanded'), 'false');
+}
+
+async function archive(page) {
+  const section = page.locator('#other-projects');
+  assert.ok(await section.getByRole('heading', { name: 'Project archive.' }).isVisible());
+  const more = section.locator('summary');
+  if (await more.count()) {
+    await more.press('Enter');
+    assert.equal(await section.locator('details').getAttribute('open'), '');
+    await more.press('Enter');
+    assert.equal(await section.locator('details').getAttribute('open'), null);
+  }
+}
+
+async function withPage(browser, settings, exercise) {
+  const page = await browser.newPage(settings);
+  const errors = [];
+  const responses = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400 && new URL(response.url()).origin === site.origin) {
+      responses.push([response.status(), response.url()]);
+    }
+  });
+  try {
+    await page.goto(site.href);
+    assert.deepEqual(await page.locator('.project-card').evaluateAll(cards => cards.map(card => card.id)), ids);
+    await dimensions(page);
+    await exercise(page);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(responses, []);
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const browser = await chromium.launch({
+    ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
+    args: ['--enable-unsafe-swiftshader']
+  });
+  try {
+    await withPage(browser, { viewport: { width: 1440, height: 900 } }, async page => {
+      await page.locator('[data-flow="ready"]').waitFor();
+      const box = await page.locator('.plate-stack').boundingBox();
+      await page.mouse.move(box.x + box.width * .6, box.y + box.height * .4);
+      await page.mouse.move(box.x + box.width * .77, box.y + box.height * .6, { steps: 12 });
+      await buttons(page);
+      await archive(page);
+      await page.goto(new URL('resume.html', site).href);
+      assert.ok(await page.getByRole('heading', { name: 'Seshankkumar Mallireddigari' }).isVisible());
+      assert.ok(await page.getByRole('button', { name: 'Print or save as PDF' }).isVisible());
+    });
+    await withPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+      await page.locator('[data-flow="ready"]').waitFor();
+      const area = await page.locator('.plate-stack').boundingBox();
+      await page.touchscreen.tap(area.x + area.width * .7, area.y + area.height * .5);
+      await page.locator('.mobile-nav summary').press('Enter');
+      await page.locator('.mobile-nav').getByRole('link', { name: 'Work' }).waitFor();
+      await page.locator('.mobile-nav summary').press('Escape');
+      assert.equal(await page.locator('.mobile-nav').getAttribute('open'), null);
+      await archive(page);
+    });
+    await withPage(browser, { viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' }, async page => {
+      assert.equal(await page.locator('[data-flow="ready"]').count(), 0);
+      assert.equal(await page.locator('.scene-guide').isVisible(), false);
+      await buttons(page);
+    });
+    await withPage(browser, { javaScriptEnabled: false }, async page => {
+      assert.ok(await page.locator('.surface-plate').isVisible());
+      assert.ok(await page.locator('.project-card').first().getByRole('link', { name: 'Project repository' }).isVisible());
+      await archive(page);
+      assert.ok(await page.getByRole('link', { name: 'Résumé', exact: true }).first().isVisible());
+    });
+  } finally {
+    await browser.close();
+  }
+  console.log('Passed desktop, touch, reduced-motion, and JavaScript-disabled browser smoke tests.');
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -58,7 +58,7 @@ export async function syncCatalog({ github, describe, html, config, previous, ca
   const review = [];
   const processed = new Set();
   const featuredIds = new Set([...repos].filter(([name]) => config.featured.has(name)).map(([, {repo}]) => repo.id));
-  const style = [...html.matchAll(/<div class="project-info">[^\n]*?<h3>.*?<\/h3><p>(.*?)<\/p>/g)]
+  const style = [...html.matchAll(/<p class="project-description">([^<]+)<\/p>/g)]
     .map(([, description]) => description);
   let analyses = 0;
 

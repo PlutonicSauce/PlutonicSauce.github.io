@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600">
+  <defs>
+    <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#6e453b" stroke-opacity=".36"/></pattern>
+    <pattern id="hash" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#fa7c57" stroke-opacity=".3"/></pattern>
+  </defs>
+  <path fill="#251b19" d="M0 0h820v600H0z"/>
+  <path fill="url(#grid)" d="M0 0h820v600H0z"/>
+  <g fill="none" stroke="#a47b69" stroke-width="1.4">
+    <path d="M35 54V35h19m712 0h19v19M35 546v19h19m712 0h19v-19"/>
+    <path d="M84 255h652m5 0h15v126H410m0 0v12m-115 7v-7h230v7m-230 35v17h230v-17m-115 17v17"/>
+    <path d="M130 255v-74m112 74v64m112-64v-74m112 74v64m112-64v-74m112 74v64" stroke-dasharray="4 6"/>
+  </g>
+  <g fill="#f27351">
+    <path d="M84 253h652v4H84z" opacity=".48"/>
+    <path d="m728 249 11 6-11 6Z"/>
+    <circle cx="130" cy="255" r="7"/><circle cx="242" cy="255" r="7"/><circle cx="354" cy="255" r="7"/>
+    <circle cx="466" cy="255" r="7"/><circle cx="578" cy="255" r="7"/><circle cx="690" cy="255" r="7"/>
+  </g>
+  <g fill="#f4e8d8" font-family="system-ui,sans-serif" font-size="38" font-weight="600">
+    <text x="62" y="108">Before a trade clears</text>
+  </g>
+  <g fill="#e6c5b3" font-family="monospace" font-size="17" text-anchor="middle">
+    <text x="130" y="166">Signature</text><text x="242" y="345">Replay</text><text x="354" y="166">Identity</text>
+    <text x="466" y="345">Affiliation</text><text x="578" y="166">Solvency</text><text x="690" y="345">Timing</text>
+    <text x="295" y="422">Blocked</text><text x="525" y="422">Cleared</text>
+  </g>
+  <path d="M242 469h336v69H242z" fill="url(#hash)" stroke="#f27351"/>
+  <path d="M278 481h264v45H278z" fill="#251b19"/>
+  <text x="410" y="510" fill="#ffd2be" font-family="monospace" font-size="19" letter-spacing="1.5" text-anchor="middle">HASH-CHAINED AUDIT LOG</text>
+</svg>

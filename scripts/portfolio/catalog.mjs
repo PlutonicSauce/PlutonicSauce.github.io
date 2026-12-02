@@ -45,7 +45,7 @@ export function readConfig(config) {
 }
 
 export function featureTitles(html) {
-  return new Set([...html.matchAll(/<article class="project-card"[^>]*>[\s\S]*?<h3>(.*?)<\/h3>/g)]
+  return new Set([...html.matchAll(/<article class="project-card[^"]*"[^>]*>[\s\S]*?<h3(?: [^>]*)?>(.*?)<\/h3>/g)]
     .map(([, title]) => titleKey(title.replace(/<[^>]+>/g, ''))));
 }
 
@@ -93,7 +93,7 @@ function projectRow(project) {
   });
   return [
     '          <li>',
-    `            <h4>${title}</h4>`,
+    `            <h3>${title}</h3>`,
     `            <p>${escape(project.description)}</p>`,
     `            <p class="other-meta">${escape([project.year, ...project.technologies].join(' · '))}</p>`,
     ...(links.length ? [`            <div class="other-links">${links.join('')}</div>`] : []),
@@ -105,22 +105,28 @@ export function renderCatalog(html, projects) {
   const visible = projects.filter(project => !project.hidden);
   const rows = visible.slice(0, firstRows).map(projectRow);
   const extra = visible.slice(firstRows).map(projectRow);
-  const section = rows.length ? [
-    '      <section class="other-projects" id="other-projects" aria-labelledby="other-projects-title">',
-    '        <h3 id="other-projects-title">Other <em>Projects</em></h3>',
-    '        <ol aria-label="Other projects" role="list">',
-    ...rows,
-    '        </ol>',
+  const section = [
+    '      <section class="other-projects frame" id="other-projects" aria-labelledby="other-projects-title">',
+    '        <div class="section-heading">',
+    '          <h2 id="other-projects-title">Project archive<span class="accent">.</span></h2>',
+    '          <p>More builds and experiments from my GitHub.</p>',
+    '        </div>',
+    ...(rows.length ? [
+      '        <ol aria-label="Other projects" role="list">',
+      ...rows,
+      '        </ol>'
+    ] : []),
     ...(extra.length ? [
       '        <details>',
-      '          <summary>More projects <span aria-hidden="true"></span></summary>',
+      '          <summary>More projects</summary>',
       `          <ol start="${firstRows + 1}" aria-label="More projects" role="list">`,
       ...extra,
       '          </ol>',
       '        </details>'
     ] : []),
+    '        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories <span aria-hidden="true">↗</span></a>',
     '      </section>'
-  ] : [];
+  ];
   const marker = / {6}<!-- other-projects:start -->[\s\S]*? {6}<!-- other-projects:end -->/g;
   if ([...html.matchAll(marker)].length !== 1) throw new Error('Expected one generated catalog block in index.html');
   return html.replace(marker, () => ['      <!-- other-projects:start -->', ...section, '      <!-- other-projects:end -->'].join('\n'));
