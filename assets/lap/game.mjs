@@ -160,6 +160,7 @@ export function mountLap(root) {
   const bestTime = root.querySelector('[data-lap-best]');
   const controls = root.querySelector('[data-lap-controls]');
   const controlButtons = [...controls.querySelectorAll('[data-lap-input]')];
+  const driveButton = controls.querySelector('[data-lap-input=throttle]');
   const checkpointLinks = [...root.querySelectorAll('[data-lap-checkpoint]')];
   const steeringKeys = new Map();
   const pointers = new Map();
@@ -169,6 +170,7 @@ export function mountLap(root) {
   let frame = 0;
   let previous = 0;
   let detailScale = 1;
+  let throttleOn = false;
 
   function render() {
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
@@ -200,6 +202,11 @@ export function mountLap(root) {
     });
   }
 
+  function setThrottle(enabled) {
+    throttleOn = enabled;
+    driveButton.setAttribute('aria-pressed', String(enabled));
+  }
+
   function changeState(next, message) {
     state = next;
     root.dataset.lapState = state;
@@ -209,6 +216,7 @@ export function mountLap(root) {
       frame = 0;
       steeringKeys.clear();
       pointers.clear();
+      setThrottle(false);
       for (const button of controlButtons) button.classList.remove('is-held');
     }
     for (const button of controlButtons) button.disabled = next !== 'driving';
@@ -225,14 +233,16 @@ export function mountLap(root) {
         // The current session still shows a best time if storage is unavailable.
       }
     }
+    const focusInControls = controls.contains(document.activeElement);
     changeState('finished', `Lap complete in ${formatTime(lap.seconds)}.${personalBest ? ' Personal best.' : ''}`);
-    if (controls.contains(document.activeElement)) play.focus({ preventScroll: true });
+    if (focusInControls) play.focus({ preventScroll: true });
   }
 
   function tick(now) {
     let remaining = Math.min(.35, (now - previous) / 1000);
     previous = now;
     const inputs = Object.fromEntries([...steeringKeys.values(), ...pointers.values()].map(input => [input, true]));
+    if (throttleOn) inputs.throttle = true;
     const oldCheckpoint = lap.checkpoint;
     // Simulate slow frames in smaller steps so steering and grip behave consistently.
     while (remaining > 0 && lap.progress < lapLength) {
@@ -264,11 +274,13 @@ export function mountLap(root) {
 
   function pause() {
     if (state !== 'driving') return;
+    const focusInControls = controls.contains(document.activeElement);
     changeState('paused', 'Lap paused.');
-    if (controls.contains(document.activeElement)) play.focus({ preventScroll: true });
+    if (focusInControls) play.focus({ preventScroll: true });
   }
 
   play.addEventListener('click', () => state === 'driving' ? pause() : start());
+  driveButton.addEventListener('click', () => setThrottle(!throttleOn));
   reset.addEventListener('click', () => {
     lap = freshLap();
     syncCheckpoints();
@@ -286,7 +298,9 @@ export function mountLap(root) {
       return;
     }
     const key = event.key.toLowerCase();
-    const input = key === ' ' || key === 'enter' ? event.target.dataset.lapInput : labels.get(key);
+    const activation = key === ' ' || key === 'enter';
+    if (activation && event.target === driveButton) return;
+    const input = activation ? event.target.dataset.lapInput : labels.get(key);
     if (input) {
       event.preventDefault();
       steeringKeys.set(key, input);
@@ -295,6 +309,7 @@ export function mountLap(root) {
   addEventListener('keyup', event => steeringKeys.delete(event.key.toLowerCase()));
 
   for (const button of controlButtons) {
+    if (button === driveButton) continue;
     const input = button.dataset.lapInput;
     const stop = event => {
       pointers.delete(event.pointerId);
@@ -302,6 +317,7 @@ export function mountLap(root) {
     };
     button.addEventListener('pointerdown', event => {
       if (event.button !== 0 || state !== 'driving') return;
+      event.preventDefault();
       button.setPointerCapture(event.pointerId);
       pointers.set(event.pointerId, input);
       button.classList.add('is-held');

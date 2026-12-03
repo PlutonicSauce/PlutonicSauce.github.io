@@ -119,6 +119,13 @@ async function main() {
       assert.ok(await page.getByRole('button', { name: 'Print or save as PDF' }).isVisible());
     });
     await withPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+      const game = page.locator('#project-lap');
+      await game.getByRole('button', { name: 'Start lap' }).tap();
+      const drive = game.getByRole('button', { name: 'Drive', exact: true });
+      await drive.tap();
+      assert.equal(await drive.getAttribute('aria-pressed'), 'true');
+      await game.getByRole('button', { name: 'Pause' }).tap();
+      assert.equal(await drive.getAttribute('aria-pressed'), 'false');
       await openStudy(page);
       await page.locator('[data-flow="ready"]').waitFor();
       const area = await page.locator('.plate-stack').boundingBox();

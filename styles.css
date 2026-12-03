@@ -93,9 +93,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lap-reset { padding: .38rem .8rem; color: var(--link); background: transparent; border: 1px solid var(--rule); }
 .lap-reset:hover { border-color: var(--link); }
 .lap-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #b8c6bd; border-top: 1px solid #b8c6bd; }
-.lap-controls button { padding: .28rem; background: #f3f5ee; color: #29454e; border: 0; touch-action: none; user-select: none; }
+.lap-controls button { padding: .28rem; background: #f3f5ee; color: #29454e; border: 0; touch-action: none; user-select: none; -webkit-touch-callout: none; }
 .lap-controls button:disabled { color: #52625e; cursor: default; }
-.lap-controls button.is-held { background: #324e56; color: white; }
+.lap-controls button:is(.is-held, [aria-pressed="true"]) { background: #324e56; color: white; }
 .lap-controls button:focus-visible { position: relative; z-index: 1; outline-offset: -4px; }
 .lap-checkpoints { grid-area: checkpoints; min-width: 0; }
 .lap-checkpoints ol { list-style: none; padding: 0; margin: .12rem 0 0; counter-reset: lap-checkpoint; }

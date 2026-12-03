@@ -56,7 +56,7 @@
       <div class="lap-stage" data-lap-stage role="group" tabindex="-1" aria-label="Lap controls" aria-describedby="lap-instructions" hidden>
         <canvas width="820" height="380" aria-hidden="true"></canvas>
         <div class="lap-footer">
-          <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Hold Drive and steer with Left or Right.</span></p>
+          <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Tap Drive to accelerate. Hold Left or Right to steer.</span></p>
           <dl class="lap-times" aria-live="off">
             <div><dt>Lap</dt><dd data-lap-time>0.00 s</dd></div>
             <div><dt>Best</dt><dd data-lap-best>—</dd></div>
@@ -65,7 +65,7 @@
         <div class="lap-controls" data-lap-controls aria-label="Driving controls" role="group">
           <button type="button" data-lap-input="left" disabled>Left</button>
           <button type="button" data-lap-input="brake" disabled>Brake</button>
-          <button type="button" data-lap-input="throttle" disabled>Drive</button>
+          <button type="button" data-lap-input="throttle" aria-pressed="false" disabled>Drive</button>
           <button type="button" data-lap-input="right" disabled>Right</button>
         </div>
       </div>
