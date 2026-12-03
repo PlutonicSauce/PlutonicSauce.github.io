@@ -9,6 +9,20 @@ async function dimensions(page) {
   assert.equal(viewport[0], viewport[1], 'page has horizontal overflow');
 }
 
+async function checkLap(page) {
+  const game = page.locator('#project-lap');
+  const start = game.getByRole('button', { name: 'Start lap' });
+  await start.click();
+  assert.equal(await game.getAttribute('data-lap-state'), 'driving');
+  await page.keyboard.down('ArrowUp');
+  await page.waitForFunction(() => parseFloat(document.querySelector('[data-lap-time]').textContent) > 0);
+  await page.keyboard.press('Escape');
+  await page.keyboard.up('ArrowUp');
+  assert.equal(await game.getAttribute('data-lap-state'), 'paused');
+  await game.getByRole('button', { name: 'Reset', exact: true }).click();
+  assert.equal(await game.locator('[data-lap-time]').innerText(), '0.00 s');
+}
+
 async function openStudy(page) {
   const study = page.locator('#wake-study');
   assert.equal(await study.getAttribute('open'), null);
@@ -91,6 +105,7 @@ async function main() {
   });
   try {
     await withPage(browser, { viewport: { width: 1440, height: 900 } }, async page => {
+      await checkLap(page);
       await openStudy(page);
       await page.locator('[data-flow="ready"]').waitFor();
       const box = await page.locator('.plate-stack').boundingBox();
@@ -122,6 +137,7 @@ async function main() {
       await buttons(page);
     });
     await withPage(browser, { javaScriptEnabled: false }, async page => {
+      assert.equal(await page.getByRole('list', { name: 'Project checkpoints' }).getByRole('link').count(), 3);
       await openStudy(page);
       assert.ok(await page.locator('.surface-plate').isVisible());
       assert.ok(await page.locator('.project-card').first().getByRole('link', { name: 'Project repository' }).isVisible());

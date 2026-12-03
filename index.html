@@ -44,6 +44,41 @@
       </div>
     </section>
 
+    <section class="frame project-lap" id="project-lap" aria-labelledby="lap-title" data-project-lap>
+      <div class="lap-intro">
+        <h2 id="lap-title">Take a lap</h2>
+        <p>Three checkpoints, one for each featured project.</p>
+        <div class="lap-actions" data-lap-actions hidden>
+          <button type="button" class="lap-play" data-lap-play>Start lap</button>
+          <button type="button" class="lap-reset" data-lap-reset hidden>Reset</button>
+        </div>
+      </div>
+      <div class="lap-stage" data-lap-stage role="group" tabindex="-1" aria-label="Lap controls" aria-describedby="lap-instructions" hidden>
+        <canvas width="820" height="380" aria-hidden="true"></canvas>
+        <div class="lap-footer">
+          <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Hold Drive and steer with Left or Right.</span></p>
+          <dl class="lap-times" aria-live="off">
+            <div><dt>Lap</dt><dd data-lap-time>0.00 s</dd></div>
+            <div><dt>Best</dt><dd data-lap-best>—</dd></div>
+          </dl>
+        </div>
+        <div class="lap-controls" data-lap-controls aria-label="Driving controls" role="group">
+          <button type="button" data-lap-input="left" disabled>Left</button>
+          <button type="button" data-lap-input="brake" disabled>Brake</button>
+          <button type="button" data-lap-input="throttle" disabled>Drive</button>
+          <button type="button" data-lap-input="right" disabled>Right</button>
+        </div>
+      </div>
+      <div class="lap-checkpoints">
+        <ol aria-label="Project checkpoints" role="list">
+          <li data-lap-checkpoint data-lap-note="Checks aerial image captions against independent evidence."><a href="#clayzer">Clayzer</a><span data-lap-cleared hidden>Passed</span></li>
+          <li data-lap-checkpoint data-lap-note="Checks whether a trade should go through and records the decision."><a href="#not-an-insider">Not An Insider (Just Lucky)</a><span data-lap-cleared hidden>Passed</span></li>
+          <li data-lap-checkpoint data-lap-note="Brings payment review and approval into one workspace."><a href="#missionpay">MissionPay Guard</a><span data-lap-cleared hidden>Passed</span></li>
+        </ol>
+        <p class="lap-status" role="status" data-lap-status></p>
+      </div>
+    </section>
+
     <section class="work light" id="projects" aria-labelledby="projects-title">
       <div class="frame">
         <div class="section-heading">

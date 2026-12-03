@@ -64,6 +64,63 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro-copy { padding-bottom: .15rem; }
 .intro-copy p { max-width: 37ch; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--muted); }
 
+.project-lap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-areas: "stage intro" "stage checkpoints";
+  grid-template-rows: auto 1fr;
+  gap: .8rem clamp(1.25rem, 3.2vw, 3rem);
+  padding-block: clamp(23px, 3.2vw, 44px);
+  border-bottom: 1px solid var(--rule);
+}
+.lap-intro { grid-area: intro; }
+.lap-intro h2 { font-size: clamp(1.75rem, 2.5vw, 2.2rem); }
+.lap-intro > p { max-width: 35ch; color: var(--muted); font-size: .93rem; margin-top: .45rem; }
+.lap-stage { grid-area: stage; min-width: 0; align-self: start; border: 1px solid #b8c6bd; }
+.lap-stage:focus { outline: 2px solid var(--link); outline-offset: 4px; }
+.lap-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 820 / 380; background: #e6e9df; }
+.lap-footer { display: flex; justify-content: space-between; align-items: center; gap: .45rem 1rem; flex-wrap: wrap; padding: .52rem .65rem; border-top: 1px solid #b8c6bd; }
+.lap-footer p { font-size: .78rem; color: var(--muted); }
+.lap-times, .lap-times div { display: flex; align-items: baseline; gap: .4rem; }
+.lap-times { gap: .85rem; }
+.lap-times dt { color: var(--muted); font-size: .75rem; }
+.lap-times dd { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.4rem; white-space: nowrap; }
+.lap-touch-instructions { display: none; }
+.lap-actions { display: flex; align-items: center; gap: .55rem; margin-top: .75rem; }
+.lap-actions button, .lap-controls button { min-height: 44px; font-size: .84rem; font-weight: 600; }
+.lap-play { padding: .38rem 1rem; color: var(--paper); background: #29454e; border: 1px solid #29454e; }
+.lap-play:hover { background: #192e35; border-color: #192e35; }
+.lap-reset { padding: .38rem .8rem; color: var(--link); background: transparent; border: 1px solid var(--rule); }
+.lap-reset:hover { border-color: var(--link); }
+.lap-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #b8c6bd; border-top: 1px solid #b8c6bd; }
+.lap-controls button { padding: .28rem; background: #f3f5ee; color: #29454e; border: 0; touch-action: none; user-select: none; }
+.lap-controls button:disabled { color: #52625e; cursor: default; }
+.lap-controls button.is-held { background: #324e56; color: white; }
+.lap-controls button:focus-visible { position: relative; z-index: 1; outline-offset: -4px; }
+.lap-checkpoints { grid-area: checkpoints; min-width: 0; }
+.lap-checkpoints ol { list-style: none; padding: 0; margin: .12rem 0 0; counter-reset: lap-checkpoint; }
+.lap-checkpoints li {
+  counter-increment: lap-checkpoint; display: flex; flex-wrap: wrap; gap: .18rem .66rem; align-items: baseline;
+  padding: .42rem 0; border-top: 1px solid var(--rule); font-size: .9rem;
+}
+.lap-checkpoints li::before { content: counter(lap-checkpoint); color: #a34529; min-width: .7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lap-checkpoints li.cleared::before { color: #2a5346; }
+.lap-checkpoints a { overflow-wrap: anywhere; }
+.lap-checkpoints li span { margin-inline-start: auto; color: #2a5346; font-size: .76rem; font-weight: 600; }
+.lap-status { min-height: 1.35em; color: var(--muted); margin-top: .35rem; font-size: .81rem; }
+.lap-status:empty { display: none; }
+@media (pointer: coarse) {
+  .lap-key-instructions { display: none; }
+  .lap-touch-instructions { display: inline; }
+}
+@media (max-width: 670px) {
+  .project-lap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "stage" "checkpoints"; }
+  .lap-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; align-items: start; }
+  .lap-intro > p { margin-top: 0; grid-row: 2; grid-column: 1 / -1; }
+  .lap-actions { margin-top: 0; grid-row: 1; grid-column: 2; }
+  .lap-actions button { padding-inline: .56rem; }
+}
+
 .work { padding-block: clamp(32px, 4vw, 52px) clamp(52px, 7vw, 94px); }
 .section-heading { margin-bottom: clamp(19px, 3vw, 32px); }
 .project-figure { align-self: start; min-width: 0; }

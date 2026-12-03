@@ -1,3 +1,10 @@
+const circuit = document.querySelector('[data-project-lap]');
+if (circuit) {
+  import('./assets/lap/game.mjs').then(({ mountLap }) => mountLap(circuit)).catch(() => {
+    // The project links are available if the interactive track cannot load.
+  });
+}
+
 const mobileMenu = document.querySelector('.mobile-nav');
 mobileMenu?.addEventListener('click', event => {
   if (event.target.closest('a')) mobileMenu.open = false;
