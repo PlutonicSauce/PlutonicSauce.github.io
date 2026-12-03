@@ -1,0 +1,81 @@
+name: Sync portfolio projects
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Apply the configured publishing mode (disable for a preview in the job summary)
+        type: boolean
+        default: true
+
+concurrency:
+  group: portfolio-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+
+      - name: Restore repository analysis
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .portfolio-cache/repositories.json
+          key: portfolio-analysis-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: portfolio-analysis-v1-
+
+      - name: Record restored cache digest
+        id: initial-cache
+        env:
+          CACHE_DIGEST: ${{ hashFiles('.portfolio-cache/repositories.json') }}
+        run: echo "digest=$CACHE_DIGEST" >> "$GITHUB_OUTPUT"
+
+      - name: Test synchronization and static rendering
+        run: |
+          node --test scripts/portfolio/*.test.mjs
+          node scripts/portfolio/sync.mjs --check
+
+      - name: Sync catalog
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN || github.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.PORTFOLIO_OPENAI_MODEL }}
+        run: node scripts/portfolio/sync.mjs
+
+      - name: Save repository analysis
+        if: >-
+          ${{ !cancelled() &&
+          hashFiles('.portfolio-cache/repositories.json') != '' &&
+          hashFiles('.portfolio-cache/repositories.json') != steps.initial-cache.outputs.digest }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .portfolio-cache/repositories.json
+          key: portfolio-analysis-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Check generated catalog
+        id: changes
+        run: |
+          node scripts/portfolio/sync.mjs --check
+          if ! git diff --quiet -- index.html; then
+            echo "visible=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- index.html projects.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish project changes
+        if: steps.changes.outputs.visible == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: bash scripts/portfolio/publish.sh
