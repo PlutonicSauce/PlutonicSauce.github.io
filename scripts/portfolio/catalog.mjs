@@ -91,11 +91,12 @@ function projectRow(project) {
     const href = httpsUrl(url);
     return href ? [`<a href="${escape(href)}" aria-label="${label} for ${title}" target="_blank" rel="noopener noreferrer">${label}</a>`] : [];
   });
+  const metadata = [project.year, ...project.technologies].map(value => `<span>${escape(value)}</span>`).join('');
   return [
     '          <li>',
     `            <h3>${title}</h3>`,
     `            <p>${escape(project.description)}</p>`,
-    `            <p class="other-meta">${escape([project.year, ...project.technologies].join(' · '))}</p>`,
+    `            <p class="other-meta">${metadata}</p>`,
     ...(links.length ? [`            <div class="other-links">${links.join('')}</div>`] : []),
     '          </li>'
   ].join('\n');

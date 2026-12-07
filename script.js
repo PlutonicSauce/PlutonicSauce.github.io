@@ -1,6 +1,39 @@
+const effectsToggle = document.querySelector('[data-effects-toggle]');
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = Object.assign(new EventTarget(), { matches: systemMotion.matches });
+let effectsDisabled = false;
+try {
+  effectsDisabled = localStorage.getItem('portfolio-effects') === 'off';
+} catch {
+  // The button still works for the current visit.
+}
+
+function syncEffects() {
+  const reduced = systemMotion.matches || effectsDisabled;
+  document.documentElement.dataset.effects = reduced ? 'off' : 'on';
+  effectsToggle?.setAttribute('aria-pressed', String(!reduced));
+  if (effectsToggle) effectsToggle.hidden = systemMotion.matches;
+  if (motion.matches !== reduced) {
+    motion.matches = reduced;
+    motion.dispatchEvent(new Event('change'));
+  }
+}
+
+effectsToggle?.addEventListener('click', () => {
+  effectsDisabled = !effectsDisabled;
+  try {
+    localStorage.setItem('portfolio-effects', effectsDisabled ? 'off' : 'on');
+  } catch {
+    // The current preference takes effect without storage.
+  }
+  syncEffects();
+});
+systemMotion.addEventListener('change', syncEffects);
+syncEffects();
+
 const circuit = document.querySelector('[data-project-lap]');
 if (circuit) {
-  import('./assets/lap/game.mjs').then(({ mountLap }) => mountLap(circuit)).catch(() => {
+  import('./assets/lap/game.mjs').then(({ mountLap }) => mountLap(circuit, motion)).catch(() => {
     // The project links are available if the interactive track cannot load.
   });
 }
@@ -41,7 +74,6 @@ const scene = document.querySelector('[data-scene]');
 if (scene) {
   const toggle = scene.querySelector('[data-view-toggle]');
   const guide = scene.querySelector('.scene-guide');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const stack = scene.querySelector('.plate-stack');
   let dispose;
   let starting = false;
@@ -116,6 +148,8 @@ if (walkthrough) {
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 
   function showStep(selected) {
+    if (!tabList.hidden && tabs[selected].getAttribute('aria-selected') === 'true') return;
+    if (!tabList.hidden) walkthrough.setAttribute('data-step-changed', '');
     tabs.forEach((tab, index) => {
       const active = index === selected;
       tab.setAttribute('aria-selected', String(active));

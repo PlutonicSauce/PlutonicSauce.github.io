@@ -1,11 +1,22 @@
 import { course, courseSize, drive, freshLap, gates, lapLength, poseAt } from './course.mjs';
 
 const { width, height } = courseSize;
-const colors = { asphalt: '#354b51', verge: '#faf8eb', divider: '#849494', accent: '#a34529', text: '#293f43' };
 const labels = new Map([
   ['arrowleft', 'left'], ['a', 'left'], ['arrowright', 'right'], ['d', 'right'],
   ['arrowup', 'throttle'], ['w', 'throttle'], ['arrowdown', 'brake'], ['s', 'brake']
 ]);
+
+function readPalette(root) {
+  const style = getComputedStyle(root);
+  const color = token => style.getPropertyValue(token).trim();
+  return {
+    map: color('--map'), grid: color('--map-grid'), edge: color('--map-edge'),
+    road: color('--map-road'), dash: color('--map-dash'), ink: color('--night-ink'),
+    dark: color('--night'), car: color('--color-accent'),
+    sectors: ['--sector-one', '--sector-two', '--sector-three'].map(color),
+    type: style.getPropertyValue('--body').trim()
+  };
+}
 
 function strokeCourse(ctx, color, weight) {
   ctx.beginPath();
@@ -18,116 +29,157 @@ function strokeCourse(ctx, color, weight) {
   ctx.stroke();
 }
 
-function drawTrack(ctx) {
-  ctx.fillStyle = '#e6e9df';
+function strokeSegment(ctx, from, to, offset, color, weight) {
+  ctx.beginPath();
+  const pointAt = distance => {
+    const { x, y, heading } = poseAt(distance);
+    return [x - Math.sin(heading) * offset, y + Math.cos(heading) * offset];
+  };
+  ctx.moveTo(...pointAt(from));
+  for (let distance = from + 7; distance < to; distance += 7) ctx.lineTo(...pointAt(distance));
+  ctx.lineTo(...pointAt(to));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = weight;
+  ctx.stroke();
+}
+
+function drawTrack(ctx, colors) {
+  ctx.fillStyle = colors.map;
   ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = '#ccd5ca';
+  ctx.strokeStyle = colors.grid;
   ctx.lineWidth = 1;
-  for (let index = -4; index < 22; index++) {
-    const y = 20 * index;
-    ctx.beginPath();
-    ctx.moveTo(-20, y + 50);
-    ctx.bezierCurveTo(180, y - 72, 470, y + 120, 860, y - 25);
-    ctx.stroke();
+  ctx.beginPath();
+  for (let x = 10; x < width; x += 25) {
+    ctx.moveTo(x + .5, 0);
+    ctx.lineTo(x + .5, height);
   }
+  for (let y = 15; y < height; y += 25) {
+    ctx.moveTo(0, y + .5);
+    ctx.lineTo(width, y + .5);
+  }
+  ctx.stroke();
 
-  strokeCourse(ctx, '#bac7ba', 70);
-  strokeCourse(ctx, colors.verge, 62);
-  strokeCourse(ctx, colors.asphalt, 54);
-
-  ctx.setLineDash([12, 11]);
-  strokeCourse(ctx, colors.divider, 1.5);
+  strokeCourse(ctx, colors.dark, 72);
+  strokeCourse(ctx, colors.edge, 61);
+  strokeCourse(ctx, colors.road, 57);
+  ctx.setLineDash([12, 13]);
+  strokeCourse(ctx, colors.dash, 1);
   ctx.setLineDash([]);
-  ctx.lineCap = 'butt';
-  // Painted kerbs on the outside of the three tighter bends.
-  for (const [start, end, side] of [[.175, .252, 1], [.36, .416, 1], [.719, .83, 1]]) {
-    for (let d = start * lapLength, index = 0; d < end * lapLength; d += 9, index++) {
-      const first = poseAt(d);
-      const last = poseAt(d + 9);
-      const offset = side * 28.5;
-      ctx.strokeStyle = index % 2 ? colors.verge : '#ad644a';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(first.x - Math.sin(first.heading) * offset, first.y + Math.cos(first.heading) * offset);
-      ctx.lineTo(last.x - Math.sin(last.heading) * offset, last.y + Math.cos(last.heading) * offset);
-      ctx.stroke();
-    }
+  const sectorStarts = [0, ...gates.map(gate => gate.lapFraction * lapLength)];
+  for (let index = 0; index < gates.length; index++) {
+    strokeSegment(ctx, sectorStarts[index] + 12, sectorStarts[index + 1] - 12, 30.5, colors.sectors[index], 2.7);
   }
 
   const start = poseAt(0);
   ctx.save();
   ctx.translate(start.x, start.y);
   ctx.rotate(start.heading);
-  for (let row = 0; row < 8; row++) {
-    for (let col = 0; col < 2; col++) {
-      ctx.fillStyle = (row + col) % 2 ? '#152a30' : colors.verge;
-      ctx.fillRect(col * 5 - 5, row * 6 - 24, 5, 6);
+  for (let row = 0; row < 10; row++) {
+    for (let col = 0; col < 3; col++) {
+      ctx.fillStyle = (row + col) % 2 ? colors.dark : colors.ink;
+      ctx.fillRect(col * 5 - 7.5, row * 5.5 - 27.5, 5, 5.5);
     }
   }
   ctx.restore();
-  ctx.fillStyle = colors.text;
-  ctx.font = '600 13px system-ui, sans-serif';
+  ctx.fillStyle = colors.ink;
+  ctx.font = `600 14px ${colors.type}`;
   ctx.textAlign = 'center';
-  ctx.fillText('START / FINISH', start.x, start.y + 53);
+  ctx.fillText('Start / finish', start.x, start.y + 52);
 }
 
-function drawGates(ctx, cleared, detailScale) {
+function drawGates(ctx, colors, cleared, detailScale, highlighted, pulse) {
   for (let index = 0; index < gates.length; index++) {
     const gate = gates[index];
     const { x, y, heading } = poseAt(gate.lapFraction * lapLength);
     const lateral = { x: -Math.sin(heading), y: Math.cos(heading) };
     const pin = { x: x + lateral.x * 44, y: y + lateral.y * 44 };
     const passed = index < cleared;
+    const active = index === highlighted;
+    const color = colors.sectors[index];
 
-    ctx.strokeStyle = passed ? '#e6dcad' : '#c7cfc7';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = active || passed ? 3 : 1.5;
+    if (!active && !passed) ctx.setLineDash([4, 5]);
     ctx.beginPath();
-    ctx.moveTo(x - lateral.x * 24, y - lateral.y * 24);
+    ctx.moveTo(x - lateral.x * 26, y - lateral.y * 26);
     ctx.lineTo(pin.x, pin.y);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = passed ? '#2a5346' : colors.accent;
-    ctx.beginPath();
-    ctx.arc(pin.x, pin.y, 12 * detailScale, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.fillStyle = '#fffdf4';
-    ctx.font = `600 ${14 * detailScale}px system-ui, sans-serif`;
+
+    const size = (active ? 18 : 14) * detailScale;
+    if (pulse && index === cleared - 1) {
+      ctx.save();
+      ctx.globalAlpha = 1 - pulse;
+      ctx.lineWidth = 2;
+      for (const spread of [0, 10]) {
+        const radius = size + 4 + spread + pulse * 23;
+        ctx.strokeRect(pin.x - radius, pin.y - radius, radius * 2, radius * 2);
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle = color;
+    ctx.fillRect(pin.x - size, pin.y - size, 2 * size, 2 * size);
+    ctx.fillStyle = colors.dark;
+    ctx.font = `700 ${16 * detailScale}px ${colors.type}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(gate.marker, pin.x, pin.y + .5);
+    ctx.fillText(passed ? '✓' : gate.marker.padStart(2, '0'), pin.x, pin.y + 1);
   }
 }
 
-function drawCar(ctx, lap, detailScale) {
-  // Keep the car slightly behind the timing line until the run starts.
+function carPosition(lap) {
   const { x, y, heading } = poseAt(lap.progress || -13);
+  return {
+    x: x - Math.sin(heading) * lap.offset,
+    y: y + Math.cos(heading) * lap.offset,
+    heading: heading + Math.max(-.25, Math.min(.25, lap.drift / 240))
+  };
+}
+
+function drawTrail(ctx, trail, colors, now) {
+  const fadeTime = 380;
+  while (trail.length && now - trail[0].time >= fadeTime) trail.shift();
+  for (const point of trail) {
+    const life = 1 - (now - point.time) / fadeTime;
+    ctx.globalAlpha = life * (point.onKerb ? .85 : .42);
+    ctx.fillStyle = point.onKerb ? colors.sectors[2] : colors.car;
+    const size = point.onKerb ? 3 : 2;
+    for (const side of [-1, 1]) {
+      const spread = side * (5 + (point.onKerb ? (1 - life) * 10 : 0));
+      ctx.fillRect(point.x - Math.sin(point.heading) * spread, point.y + Math.cos(point.heading) * spread, size, size);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawCar(ctx, position, detailScale, colors) {
+  const { x, y, heading } = position;
   ctx.save();
-  ctx.translate(x - Math.sin(heading) * lap.offset, y + Math.cos(heading) * lap.offset);
-  ctx.rotate(heading + Math.max(-.25, Math.min(.25, lap.drift / 240)));
+  ctx.translate(x, y);
+  ctx.rotate(heading);
   ctx.scale(detailScale, detailScale);
-  ctx.fillStyle = '#15262b';
+  ctx.fillStyle = colors.dark;
   for (const wheelX of [-9, 6]) {
-    ctx.fillRect(wheelX, -8.5, 5, 4);
-    ctx.fillRect(wheelX, 4.5, 5, 4);
+    ctx.fillRect(wheelX, -9, 6, 4);
+    ctx.fillRect(wheelX, 5, 6, 4);
   }
   ctx.beginPath();
-  ctx.moveTo(-13, -5);
+  ctx.moveTo(-14, -5);
   ctx.lineTo(6, -6.5);
-  ctx.lineTo(14, -3.5);
-  ctx.lineTo(14, 3.5);
+  ctx.lineTo(16, -3.5);
+  ctx.lineTo(16, 3.5);
   ctx.lineTo(6, 6.5);
-  ctx.lineTo(-13, 5);
+  ctx.lineTo(-14, 5);
   ctx.closePath();
-  ctx.fillStyle = '#e69552';
+  ctx.fillStyle = colors.car;
   ctx.fill();
-  ctx.strokeStyle = colors.verge;
-  ctx.lineWidth = 1.25;
+  ctx.strokeStyle = colors.dark;
+  ctx.lineWidth = 1.5;
   ctx.stroke();
-  ctx.fillStyle = '#273e45';
-  ctx.fillRect(-3, -3.8, 7.5, 7.6);
-  ctx.fillStyle = '#f3d7a3';
-  ctx.fillRect(5, -.85, 7, 1.7);
+  ctx.fillStyle = colors.dark;
+  ctx.fillRect(-2, -3.5, 8, 7);
+  ctx.fillStyle = colors.ink;
+  ctx.fillRect(11, -2, 3, 4);
   ctx.restore();
 }
 
@@ -142,7 +194,7 @@ function savedBest() {
   }
 }
 
-export function mountLap(root) {
+export function mountLap(root, motion) {
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const track = document.createElement('canvas');
@@ -150,7 +202,8 @@ export function mountLap(root) {
   track.height = height;
   const paint = track.getContext('2d');
   if (!ctx || !paint) return;
-  drawTrack(paint);
+  const colors = readPalette(root);
+  drawTrack(paint, colors);
 
   const stage = root.querySelector('[data-lap-stage]');
   const play = root.querySelector('[data-lap-play]');
@@ -158,6 +211,8 @@ export function mountLap(root) {
   const status = root.querySelector('[data-lap-status]');
   const timer = root.querySelector('[data-lap-time]');
   const bestTime = root.querySelector('[data-lap-best]');
+  const distance = root.querySelector('[data-lap-distance]');
+  const progressBar = root.querySelector('[data-lap-progress]');
   const controls = root.querySelector('[data-lap-controls]');
   const controlButtons = [...controls.querySelectorAll('[data-lap-input]')];
   const driveButton = controls.querySelector('[data-lap-input=throttle]');
@@ -171,14 +226,32 @@ export function mountLap(root) {
   let previous = 0;
   let detailScale = 1;
   let throttleOn = false;
+  let checkpointAt = 0;
+  let pointedCheckpoint = -1;
+  let focusedCheckpoint = -1;
+  const trail = [];
 
-  function render() {
+  function render(now = performance.now()) {
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     ctx.drawImage(track, 0, 0);
-    drawGates(ctx, lap.checkpoint, detailScale);
-    drawCar(ctx, lap, detailScale);
+    const position = carPosition(lap);
+    const moving = state === 'driving' && !motion.matches;
+    const pulse = moving && checkpointAt ? Math.max(0, Math.min(1, (now - checkpointAt) / 650)) : 0;
+    if (moving) {
+      if (lap.speed > 20 && (!trail.length || now - trail.at(-1).time >= 24)) {
+        trail.push({ ...position, time: now, onKerb: Math.abs(lap.offset) > 17 });
+      }
+      drawTrail(ctx, trail, colors, now);
+    }
+    const highlighted = focusedCheckpoint !== -1 ? focusedCheckpoint : pointedCheckpoint;
+    drawGates(ctx, colors, lap.checkpoint, detailScale, highlighted, pulse < 1 ? pulse : 0);
+    drawCar(ctx, position, detailScale, colors);
     const next = formatTime(lap.seconds);
     if (next !== timer.textContent) timer.textContent = next;
+    const progress = lap.progress / lapLength;
+    const percent = `${Math.floor(progress * 100)}%`;
+    if (distance.textContent !== percent) distance.textContent = percent;
+    progressBar.style.setProperty('--lap-progress', progress.toFixed(4));
   }
 
   function resize() {
@@ -197,8 +270,14 @@ export function mountLap(root) {
 
   function syncCheckpoints() {
     checkpointLinks.forEach((item, index) => {
-      item.classList.toggle('cleared', index < lap.checkpoint);
-      item.querySelector('[data-lap-cleared]').hidden = index >= lap.checkpoint;
+      const split = item.querySelector('[data-lap-cleared]');
+      const passed = index < lap.checkpoint;
+      item.classList.toggle('cleared', passed);
+      if (passed && split.hidden) {
+        split.textContent = formatTime(lap.seconds);
+        split.setAttribute('aria-label', `Passed at ${split.textContent}`);
+      }
+      split.hidden = !passed;
     });
   }
 
@@ -215,6 +294,8 @@ export function mountLap(root) {
       cancelAnimationFrame(frame);
       frame = 0;
       steeringKeys.clear();
+      trail.length = 0;
+      checkpointAt = 0;
       pointers.clear();
       setThrottle(false);
       for (const button of controlButtons) button.classList.remove('is-held');
@@ -235,6 +316,7 @@ export function mountLap(root) {
     }
     const focusInControls = controls.contains(document.activeElement);
     changeState('finished', `Lap complete in ${formatTime(lap.seconds)}.${personalBest ? ' Personal best.' : ''}`);
+    render();
     if (focusInControls) play.focus({ preventScroll: true });
   }
 
@@ -252,10 +334,11 @@ export function mountLap(root) {
     }
     if (oldCheckpoint !== lap.checkpoint) {
       syncCheckpoints();
+      checkpointAt = now;
       const item = checkpointLinks[lap.checkpoint - 1];
       status.textContent = `${item.querySelector('a').textContent.trim()}. ${item.dataset.lapNote}`;
     }
-    render();
+    render(now);
     if (lap.progress >= lapLength) complete();
     else frame = requestAnimationFrame(tick);
   }
@@ -276,6 +359,7 @@ export function mountLap(root) {
     if (state !== 'driving') return;
     const focusInControls = controls.contains(document.activeElement);
     changeState('paused', 'Lap paused.');
+    render();
     if (focusInControls) play.focus({ preventScroll: true });
   }
 
@@ -328,7 +412,31 @@ export function mountLap(root) {
   root.addEventListener('focusout', event => {
     if (event.relatedTarget && !root.contains(event.relatedTarget)) pause();
   });
-  checkpointLinks.forEach(item => item.querySelector('a').addEventListener('click', pause));
+  checkpointLinks.forEach((item, index) => {
+    const link = item.querySelector('a');
+    link.addEventListener('click', pause);
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      pointedCheckpoint = index;
+      render();
+    });
+    item.addEventListener('pointerleave', () => {
+      pointedCheckpoint = -1;
+      render();
+    });
+    link.addEventListener('focus', () => {
+      focusedCheckpoint = index;
+      render();
+    });
+    link.addEventListener('blur', () => {
+      focusedCheckpoint = -1;
+      render();
+    });
+  });
+  motion.addEventListener('change', () => {
+    trail.length = 0;
+    render();
+  });
   addEventListener('blur', pause);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
@@ -339,7 +447,7 @@ export function mountLap(root) {
     }).observe(root);
   }
 
-  bestTime.textContent = best === null ? '—' : formatTime(best);
+  bestTime.textContent = best === null ? 'None' : formatTime(best);
   changeState('ready', 'Ready at the starting line.');
   stage.hidden = false;
   root.querySelector('[data-lap-actions]').hidden = false;
