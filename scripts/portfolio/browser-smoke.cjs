@@ -9,51 +9,50 @@ async function dimensions(page) {
   assert.equal(viewport[0], viewport[1], 'page has horizontal overflow');
 }
 
-async function checkScrollScenes(page) {
+const go = (page, path) => page.goto(new URL(path, site).href);
+
+async function checkOpening(page) {
   const opening = page.locator('.opening-story');
-  const story = page.locator('[data-clayzer-story]');
-  const index = opening.locator('.work-index');
-  assert.deepEqual(await index.getByRole('link').evaluateAll(links => links.map(link => link.hash)), ids.map(id => '#' + id));
-  assert.equal(await opening.getByRole('heading', { name: 'They’re greenhouses.' }).count(), 0);
-  assert.ok(await story.getByRole('heading', { name: 'They’re greenhouses.' }).isVisible());
-
-  const support = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
-  if (!support) {
-    assert.ok(await story.locator('.field-still').first().isVisible());
-    return;
+  const links = opening.locator('.work-index').getByRole('link');
+  assert.deepEqual(await links.evaluateAll(items => items.map(item => new URL(item.href).pathname.split('/').at(-1))), ids.map(id => id + '.html'));
+  if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
+    await opening.evaluate(section => {
+      const top = scrollY + section.getBoundingClientRect().top;
+      scrollTo({top: top + (section.offsetHeight - innerHeight) * .72, behavior: 'instant'});
+    });
+    await page.waitForFunction(() => {
+      const camera = document.querySelector('.opening-camera');
+      const zoom = new DOMMatrixReadOnly(getComputedStyle(camera.querySelector('img')).transform).a;
+      return camera.getBoundingClientRect().top < 2 && zoom > 1.1;
+    });
+    await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   }
+}
 
-  await page.waitForFunction(() => document.documentElement.dataset.effects === 'on');
-  const progressTo = (scene, progress) => scene.evaluate((section, fraction) => {
-    const top = window.scrollY + section.getBoundingClientRect().top;
-    window.scrollTo({ top: top + (section.offsetHeight - window.innerHeight) * fraction, behavior: 'instant' });
-  }, progress);
-  const visibleAt = (selector, opacity) => page.waitForFunction(
-    ([element, expected]) => Number(getComputedStyle(document.querySelector(element)).opacity) >= expected,
-    [selector, opacity]
-  );
+async function checkWorkbench(page) {
+  const bench = page.locator('[data-skills]');
+  await bench.scrollIntoViewIfNeeded();
+  const first = bench.getByRole('button', {name:'Python'});
+  await first.press('ArrowRight');
+  assert.match(await bench.locator('li').first().innerText(), /TypeScript/);
+  const second = bench.getByRole('button', {name:'React'});
+  const from = await first.boundingBox();
+  const to = await second.boundingBox();
+  await page.mouse.move(from.x + 40, from.y + 25);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 45, to.y + 25, {steps:12});
+  await page.mouse.up();
+  assert.match(await bench.locator('li').nth(2).innerText(), /Python/);
+  await page.getByRole('button',{name:'Reset layout'}).click();
+  assert.match(await bench.locator('li').first().innerText(), /Python/);
+}
 
-  await progressTo(opening, .72);
-  await page.waitForFunction(() => {
-    const camera = document.querySelector('.opening-camera');
-    const zoom = new DOMMatrixReadOnly(getComputedStyle(camera.querySelector('img')).transform).a;
-    return camera.getBoundingClientRect().top < 2 && zoom > 1.1;
-  });
-
-  if (await page.evaluate(() => innerWidth <= 760)) {
-    assert.equal(await story.locator('.field-still:visible').count(), 2);
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    return;
-  }
-
-  await progressTo(story, .37);
-  await visibleAt('.field-sample', .95);
-  assert.equal(await story.locator('.field-camera').evaluate(camera => getComputedStyle(camera).position), 'sticky');
-  await progressTo(story, .97);
-  await visibleAt('.field-report', .95);
-  await progressTo(story, .37);
-  await visibleAt('.field-sample', .95);
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+async function checkDemo(page, file, option, result) {
+  await go(page, file);
+  const demo = page.locator('[data-demo]');
+  await demo.locator('select').selectOption(option);
+  await demo.getByRole('button', {name:'Run example'}).click();
+  assert.ok(await demo.locator('[data-demo-result]').getByText(result, {exact:true}).isVisible());
 }
 
 async function checkLap(page) {
@@ -135,7 +134,7 @@ async function withPage(browser, settings, exercise) {
   });
   try {
     await page.goto(site.href);
-    assert.deepEqual(await page.locator('.project-card').evaluateAll(cards => cards.map(card => card.id)), ids);
+    assert.deepEqual(await page.locator('.edition-case').evaluateAll(cards => cards.map(card => card.id)), ids);
     await dimensions(page);
     await exercise(page);
     assert.deepEqual(errors, []);
@@ -152,22 +151,60 @@ async function main() {
   });
   try {
     await withPage(browser, { viewport: { width: 1440, height: 900 } }, async page => {
-      await checkScrollScenes(page);
-      await checkLap(page);
-      await openStudy(page);
-      await page.locator('[data-flow="ready"]').waitFor();
-      const box = await page.locator('.plate-stack').boundingBox();
-      await page.mouse.move(box.x + box.width * .6, box.y + box.height * .4);
-      await page.mouse.move(box.x + box.width * .77, box.y + box.height * .6, { steps: 12 });
-      await buttons(page);
+      await page.route('https://api.github.com/users/PlutonicSauce/events/public?*', async route => route.fulfill({
+        json: [{type:'PushEvent', repo:{name:'PlutonicSauce/Clayzer'}, created_at:'2026-11-24T12:00:00Z'}]
+      }));
+      await checkOpening(page);
+      await page.waitForFunction(() => document.querySelector('.opening-camera img').naturalWidth > 0);
+      await page.mouse.move(840, 540);
+      await page.mouse.move(1010, 440, {steps:12});
+      await page.locator('[data-fluid-background][data-flow="ready"]').waitFor();
+      assert.ok(await page.locator('.ink-cursor.is-visible').count());
+      await page.mouse.wheel(0, 500);
+      await page.waitForFunction(() => scrollY > 350);
+      await page.locator('.work-index a').first().hover();
+      await page.locator('.floating-preview.is-visible').waitFor();
+      await page.getByRole('link', {name:/Race control/}).click();
+      assert.ok(await page.getByRole('heading', {name:'Virtu Motorsport'}).isVisible());
+      await checkWorkbench(page);
+      await page.locator('#activity').scrollIntoViewIfNeeded();
+      await page.locator('[data-activity-items]').getByRole('link', {name:'Clayzer'}).waitFor();
+      await page.getByRole('button', {name:'Dark theme'}).click();
+      await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+      await page.reload();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await page.keyboard.press('Control+k');
+      const palette = page.getByRole('dialog', {name:'Quick navigation'});
+      await palette.getByRole('combobox').fill('Clayzer');
+      await palette.getByRole('combobox').press('Enter');
+      await page.waitForURL('**/clayzer.html');
       await clayzer(page);
-      await archive(page);
-      await page.goto(new URL('resume.html', site).href);
+      await checkDemo(page,'not-an-insider.html','restricted','Blocked by declared affiliation');
+      await checkDemo(page,'missionpay.html','mismatch','Held for a reviewer');
+      await go(page,'playground.html');
+      assert.equal(await page.locator('#garage').getAttribute('open'), null);
+      await openStudy(page);
+      await page.locator('[data-scene][data-flow="ready"]').waitFor();
+      await buttons(page);
+      await page.getByRole('button',{name:'Start flow'}).click();
+      await page.getByRole('button',{name:'Pause flow'}).click();
+      await page.getByRole('link',{name:'Check the unmarked bay'}).click();
+      await checkLap(page);
+      await go(page,'resume.html');
       assert.ok(await page.getByRole('heading', { name: 'Seshankkumar Mallireddigari' }).isVisible());
       assert.ok(await page.getByRole('button', { name: 'Print or save as PDF' }).isVisible());
     });
+
     await withPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
-      await checkScrollScenes(page);
+      await checkOpening(page);
+      await page.locator('.mobile-nav summary').press('Enter');
+      await page.locator('.mobile-nav').getByRole('link', { name: 'Work' }).waitFor();
+      await page.locator('.mobile-nav summary').press('Escape');
+      assert.equal(await page.locator('.mobile-nav').getAttribute('open'), null);
+      await archive(page);
+      await go(page,'clayzer.html');
+      await clayzer(page, true);
+      await go(page,'playground.html#garage');
       const game = page.locator('#project-lap');
       await game.getByRole('button', { name: 'Start lap' }).tap();
       const drive = game.getByRole('button', { name: 'Drive', exact: true });
@@ -175,35 +212,29 @@ async function main() {
       assert.equal(await drive.getAttribute('aria-pressed'), 'true');
       await game.getByRole('button', { name: 'Pause' }).tap();
       assert.equal(await drive.getAttribute('aria-pressed'), 'false');
-      await openStudy(page);
-      await page.locator('[data-flow="ready"]').waitFor();
-      const area = await page.locator('.plate-stack').boundingBox();
-      await page.touchscreen.tap(area.x + area.width * .7, area.y + area.height * .5);
-      await page.locator('.mobile-nav summary').press('Enter');
-      await page.locator('.mobile-nav').getByRole('link', { name: 'Work' }).waitFor();
-      await page.locator('.mobile-nav summary').press('Escape');
-      assert.equal(await page.locator('.mobile-nav').getAttribute('open'), null);
-      await clayzer(page, true);
-      await archive(page);
     });
+
     await withPage(browser, { viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' }, async page => {
-      assert.ok(await page.locator('.field-still').first().isVisible());
       assert.equal(await page.locator('.opening-camera').evaluate(camera => getComputedStyle(camera).position), 'absolute');
-      assert.equal(await page.locator('.field-camera').isVisible(), false);
+      assert.equal(await page.locator('html').getAttribute('data-effects'), 'off');
+      await go(page,'clayzer.html');
+      assert.equal(await page.locator('.field-still:visible').count(), 2);
+      await go(page,'playground.html');
       await openStudy(page);
       assert.equal(await page.locator('[data-flow="ready"]').count(), 0);
-      assert.equal(await page.locator('.scene-guide').isVisible(), false);
       await buttons(page);
+      assert.equal(await page.getByRole('button',{name:'Start flow'}).isDisabled(), true);
     });
+
     await withPage(browser, { javaScriptEnabled: false }, async page => {
-      assert.equal(await page.locator('.field-still:visible').count(), 2);
-      assert.equal(await page.getByRole('list', { name: 'Project checkpoints' }).getByRole('link').count(), 3);
+      assert.equal(await page.locator('.work-index').getByRole('link').count(), 3);
+      assert.equal(await page.locator('.blueprint-readout section:visible').count(), 4);
+      await archive(page);
+      await go(page,'clayzer.html');
+      assert.equal(await page.locator('[data-clayzer-panel]:visible').count(), 3);
+      await go(page,'playground.html');
       await openStudy(page);
       assert.ok(await page.locator('.surface-plate').isVisible());
-      assert.ok(await page.locator('.project-card').first().getByRole('link', { name: 'Project repository' }).isVisible());
-      assert.equal(await page.locator('[data-clayzer-panel]:visible').count(), 3);
-      await archive(page);
-      assert.ok(await page.getByRole('link', { name: 'Résumé', exact: true }).first().isVisible());
     });
   } finally {
     await browser.close();

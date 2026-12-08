@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e17">
+  <meta name="description" content="Check an aerial caption against independent evidence.">
+  <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
+  <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
+  <title>Clayzer | Seshank Mallireddigari</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('portfolio-effects') === 'off') document.documentElement.dataset.effects = 'off';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
+  <script src="./script.js" type="module"></script>
+</head>
+<body class="portfolio-page experience-subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./index.html#home">Seshank</a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html#projects">Work</a>
+        <a href="./playground.html">Playground</a>
+        <a href="./index.html#other-projects">Archive</a>
+        <a href="./index.html#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="site-tools">
+        <button type="button" data-palette-open hidden>Jump <kbd>⌘K</kbd></button>
+        <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+        <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
+      </div>
+      <a class="header-resume" href="./resume.html">Résumé</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Primary">
+          <a href="./index.html#projects">Work</a>
+          <a href="./playground.html">Playground</a>
+          <a href="./index.html#other-projects">Archive</a>
+          <a href="./index.html#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="work case-page">
+      <div class="frame work-frame">
+        <a class="case-back" href="./index.html#projects">All selected work</a>
+        <article class="project-card" id="clayzer" aria-labelledby="clayzer-title">
+          <div class="project-info">
+            <div class="project-overview">
+              <h1 id="clayzer-title" data-reveal>Clayzer</h1>
+              <p class="project-meta">Geospatial AI <time datetime="2026-11">Nov 2026</time></p>
+              <p class="project-description">A geospatial AI evaluation platform that checks whether descriptions of aerial imagery are supported by independent reference data.</p>
+            </div>
+            <div class="project-notes">
+              <p class="project-fact">First place overall at the AWS Breaking Barriers Hackathon</p>
+              <ul class="tech-list" role="list" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Amazon Bedrock</li><li>AWS</li></ul>
+              <div class="project-actions"><a href="#clayzer-product">Walk through the product</a><a href="https://github.com/PlutonicSauce/Clayzer">Project repository</a></div>
+              <details><summary>Behind the build</summary><div class="project-details"><p>Built with a six-person team for the Clay Earth Dataset Foundry track at the AWS Breaking Barriers Hackathon in Washington, DC.</p><p>I contributed to caption scoring, evidence-aware reports, offline replay, and the accessible public interface. The evaluation distinguishes supported, contradicted, and unverifiable claims.</p></div></details>
+            </div>
+          </div>
+          <div class="field-story" data-clayzer-story>
+            <div class="field-camera" aria-hidden="true">
+              <div class="field-landscape">
+                <img src="./assets/wake/kern-fields.webp" srcset="./assets/wake/kern-fields-small.webp 900w, ./assets/wake/kern-fields.webp 1800w" sizes="100vw" width="1800" height="1100" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="field-viewfinder"></div>
+              <div class="field-media field-sample">
+                <img src="./assets/wake/clayzer-greenhouses.webp" alt="" width="512" height="512" decoding="async">
+              </div>
+              <div class="field-media field-report">
+                <img src="./assets/wake/clayzer-claims.webp" alt="" width="1136" height="755" decoding="async">
+              </div>
+            </div>
+
+            <div class="field-scenes">
+              <section class="field-scene field-observe" id="field-observe" aria-labelledby="field-observe-title">
+                <div class="frame field-scene-frame">
+                  <div class="field-copy">
+                    <h2 id="field-observe-title">“A large solar array”</h2>
+                    <p>That’s what the model saw in this aerial image of Kern County.</p>
+                    <a class="field-source" href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer">USDA NAIP imagery, Kern County</a>
+                  </div>
+                  <figure class="field-still">
+                    <img src="./assets/wake/clayzer-greenhouses.webp" width="512" height="512" alt="White greenhouse rows next to a road in the evaluated image" loading="lazy" decoding="async">
+                    <figcaption>The June 2022 image used in the evaluation</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="field-scene field-verdict" aria-labelledby="field-verdict-title">
+                <div class="frame field-scene-frame">
+                  <div class="field-copy">
+                    <h2 id="field-verdict-title">They’re greenhouses.</h2>
+                    <p>Clayzer checked the caption against independent reference labels and flagged the solar-array claim as contradicted.</p>
+                    <a class="field-action" href="#clayzer-product">See how Clayzer works <span class="field-arrow" aria-hidden="true">↓</span></a>
+                  </div>
+                  <figure class="field-still">
+                    <img src="./assets/wake/clayzer-claims.webp" width="1136" height="755" alt="Clayzer run report marking the solar-array claim contradicted" loading="lazy" decoding="async">
+                    <figcaption>Clayzer’s recorded claim review</figcaption>
+                  </figure>
+                </div>
+              </section>
+            </div>
+          </div>
+          <section class="clayzer-walkthrough" id="clayzer-product" aria-labelledby="clayzer-product-title" data-clayzer-walkthrough>
+            <div class="clayzer-walkthrough-header">
+              <div>
+                <h2 id="clayzer-product-title">How Clayzer works</h2>
+                <p>Follow a recorded evaluation from aerial image to claim review, then see how Clayzer tests a change to the captioner.</p>
+              </div>
+              <div class="clayzer-tabs" role="tablist" aria-label="Clayzer walkthrough" hidden>
+                <button type="button" role="tab" id="clayzer-tab-case" aria-controls="clayzer-step-case" aria-selected="true">Case &amp; caption</button>
+                <button type="button" role="tab" id="clayzer-tab-claims" aria-controls="clayzer-step-claims" aria-selected="false" tabindex="-1">Claim review</button>
+                <button type="button" role="tab" id="clayzer-tab-compare" aria-controls="clayzer-step-compare" aria-selected="false" tabindex="-1">Batch comparison</button>
+              </div>
+            </div>
+
+            <section class="clayzer-panel" id="clayzer-step-case" data-clayzer-panel aria-labelledby="clayzer-case-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-case.webp" alt="Clayzer case view with an aerial image of greenhouse rows and a panel of independent reference labels" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Case view, USDA NAIP imagery</span>
+                  <a href="./assets/wake/clayzer-case.webp" aria-label="Full screenshot of Clayzer case">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h3 id="clayzer-case-title">Give the model just the image.</h3>
+                <p>A Case pairs an aerial image with independent reference labels. Nova Pro receives the image and writes a caption. Clayzer keeps the reference labels separate until scoring.</p>
+                <blockquote>“The image shows a large solar array in the northern part …”</blockquote>
+                <p>The bright rows in this Kern County image are greenhouses. The team picked this Case to test whether the model would mistake them for solar panels.</p>
+              </div>
+            </section>
+
+            <section class="clayzer-panel" id="clayzer-step-claims" data-clayzer-panel aria-labelledby="clayzer-claims-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-claims.webp" alt="Clayzer run report showing the solar-array claim marked contradicted, the road matched, and two unverifiable claims" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Run report, Greenhouse look-alike, repeat 1</span>
+                  <a href="./assets/wake/clayzer-claims.webp" aria-label="Full screenshot of Clayzer claim review">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h3 id="clayzer-claims-title">Score what the caption claims.</h3>
+                <p>Clayzer breaks the caption into claims and checks each one against the Case evidence.</p>
+                <dl class="clayzer-verdicts">
+                  <div><dt>Solar array <span>Contradicted</span></dt><dd>The Case explicitly records that solar panels are absent.</dd></div>
+                  <div><dt>Road <span>Supported</span></dt><dd>The road matches a reference label.</dd></div>
+                  <div><dt>Fields and vegetation <span>Unverifiable</span></dt><dd>The Case has no independent labels for either claim.</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <section class="clayzer-panel" id="clayzer-step-compare" data-clayzer-panel aria-labelledby="clayzer-compare-title">
+              <figure class="clayzer-screen">
+                <img src="./assets/wake/clayzer-compare.webp" alt="Clayzer Compare view listing baseline and candidate scores and changes for a shorter-caption experiment" width="1136" height="755" loading="lazy" decoding="async">
+                <figcaption><span>Clayzer Compare view, Shorter-caption experiment</span>
+                  <a href="./assets/wake/clayzer-compare.webp" aria-label="Full screenshot of Clayzer batch comparison">Full screenshot</a>
+                </figcaption>
+              </figure>
+              <div class="clayzer-readout">
+                <h3 id="clayzer-compare-title">Check what a change costs.</h3>
+                <p>A Batch repeats the same Cases under one configuration. Compare shows how its scores move against the Baseline, and the regression gate checks those changes against the Baseline’s own run-to-run variation.</p>
+                <dl class="clayzer-verdicts">
+                  <div><dt>Correctness <span>0.59 → 0.96</span></dt><dd>How well the stated claims matched the reference evidence.</dd></div>
+                  <div><dt>Coverage <span>0.60 → 0.35</span></dt><dd>How much of the known reference evidence the captions included.</dd></div>
+                </dl>
+                <p class="clayzer-experiment">In this separate experiment, a prompt for shorter captions missed known features, including wind turbines. The candidate failed the gate.</p>
+                <a href="https://github.com/PlutonicSauce/Clayzer/blob/bfd21c6/demo/stories.toml">Read the recorded examples</a>
+              </div>
+            </section>
+          </section>
+        </article>
+
+        <nav class="case-next" aria-label="Other projects"><a href="./not-an-insider.html">Next project <strong>Not An Insider (Just Lucky)</strong></a></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="frame">
+      <div class="contact-main">
+        <div>
+          <h2 data-reveal>Let’s talk.</h2>
+          <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
+          <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
+          <span class="sr-only" data-copy-status role="status"></span>
+        </div>
+        <nav aria-label="Contact and profiles">
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+      </div>
+      <div class="contact-end">
+        <span>Seshank Mallireddigari</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

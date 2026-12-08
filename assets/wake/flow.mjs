@@ -42,7 +42,7 @@ in vec2 uv;
 out vec4 color;
 uniform sampler2D density, surface, thermal;
 uniform vec2 texel, cover;
-uniform float time, reveal;
+uniform float time, reveal, inkMode;
 void main() {
   vec2 p = uv;
   float d = texture(density, p).r;
@@ -58,12 +58,14 @@ void main() {
   vec2 imageUV = (p - .5) * cover + .5;
   vec3 base = texture(surface, imageUV + gradient * .028).rgb;
   vec3 hot = texture(thermal, imageUV + gradient * .079).rgb;
+  float luminance = dot(hot, vec3(.26, .62, .12));
+  vec3 copper = mix(vec3(.12, .075, .039), vec3(1., .76, .46), luminance);
+  hot = mix(hot, copper, inkMode * .78);
   vec3 inks = mix(base, hot, mix(mask, 1., reveal));
   inks += (vec3(.18, .073, .018) * outside + vec3(.21, .071, .035) * inside) * (1. - reveal);
   color = vec4(inks, 1.);
 }`;
 
-const imageRatio = 1240 / 860;
 const desktopPixels = 420_000;
 const mobilePixels = 250_000;
 const blend = (a, b, rate) => a + (b - a) * rate;
@@ -126,13 +128,17 @@ function plateTexture(gl, plate) {
 export async function mountFlow(scene, motionPreference) {
   const canvas = scene.querySelector('canvas');
   const control = scene.querySelector('[data-view-toggle]');
-  const plates = [scene.querySelector('.surface-plate'), scene.querySelector('.thermal-plate')];
-  const pointerArea = scene.querySelector('.plate-stack');
+  const background = scene.hasAttribute('data-fluid-background');
+  const surface = scene.querySelector(background ? '.opening-camera img' : '.surface-plate');
+  const plates = [surface, background ? surface : scene.querySelector('.thermal-plate')];
+  const pointerArea = scene.querySelector(background ? '.opening-camera' : '.plate-stack');
+  const eventArea = background ? scene : pointerArea;
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false,
     powerPreference: 'low-power', preserveDrawingBuffer: false });
   if (!gl) return null;
 
   await Promise.all(plates.map(image => image.decode()));
+  let imageRatio = surface.naturalWidth / surface.naturalHeight;
   const abort = new AbortController();
   const options = { signal: abort.signal, passive: true };
   let feedback, scenePass, photos, vao;
@@ -206,7 +212,7 @@ export async function mountFlow(scene, motionPreference) {
 
   function setup() {
     feedback = program(gl, fluid, ['history', 'lobes[0]', 'aspect', 'time', 'stepSize', 'velocity']);
-    scenePass = program(gl, composite, ['density', 'surface', 'thermal', 'texel', 'cover', 'time', 'reveal']);
+    scenePass = program(gl, composite, ['density', 'surface', 'thermal', 'texel', 'cover', 'time', 'reveal', 'inkMode']);
     vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     photos = plates.map(plate => plateTexture(gl, plate));
@@ -294,6 +300,7 @@ export async function mountFlow(scene, motionPreference) {
     gl.uniform2f(u.texel, 1 / fieldWidth, 1 / fieldHeight);
     gl.uniform1f(u.time, now / 1000);
     gl.uniform1f(u.reveal, blendView);
+    gl.uniform1f(u.inkMode, Number(background));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     targets.reverse();
     if (scene.dataset.flow !== 'ready') scene.dataset.flow = 'ready';
@@ -314,8 +321,9 @@ export async function mountFlow(scene, motionPreference) {
 
   function handlePointer(event) {
     if (!enabled || (event.pointerType === 'touch' && event.type !== 'pointerdown' && !event.buttons)) return;
-    const x = event.offsetX / width;
-    const y = 1 - event.offsetY / height;
+    const rect = pointerArea.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / width;
+    const y = 1 - (event.clientY - rect.top) / height;
     if (x < 0 || x > 1 || y < 0 || y > 1) return;
     const now = performance.now();
     const close = now - lastInput < 170;
@@ -342,10 +350,17 @@ export async function mountFlow(scene, motionPreference) {
   visibility.observe(pointerArea);
   const dimensions = new ResizeObserver(resize);
   dimensions.observe(pointerArea);
+  if (background) surface.addEventListener('load', () => {
+    if (gl.isContextLost()) return;
+    imageRatio = surface.naturalWidth / surface.naturalHeight;
+    photos?.forEach(photo => gl.deleteTexture(photo));
+    photos = plates.map(plate => plateTexture(gl, plate));
+    request(1000);
+  }, options);
 
-  pointerArea.addEventListener('pointermove', handlePointer, options);
-  pointerArea.addEventListener('pointerdown', handlePointer, options);
-  control.addEventListener('click', () => request(1100), options);
+  eventArea.addEventListener('pointermove', handlePointer, options);
+  eventArea.addEventListener('pointerdown', handlePointer, options);
+  control?.addEventListener('click', () => request(1100), options);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
     else request(1000);

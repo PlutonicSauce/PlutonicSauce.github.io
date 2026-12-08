@@ -7,14 +7,25 @@
   <meta name="description" content="Résumé of Seshankkumar Mallireddigari, computer science student at George Mason University.">
   <title>Résumé | Seshank Mallireddigari</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('portfolio-effects') === 'off') document.documentElement.dataset.effects = 'off';
+    } catch {}
+  </script>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
   <script src="./script.js" type="module"></script>
 </head>
 <body class="resume-page light">
   <a class="skip-link" href="#resume">Skip to résumé</a>
   <header class="resume-toolbar">
     <a href="./index.html">← Portfolio</a>
-    <button type="button" data-print hidden>Print or save as PDF</button>
+    <div class="resume-controls">
+      <button type="button" data-palette-open hidden>Jump</button>
+      <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+      <button type="button" data-print hidden>Print or save as PDF</button>
+    </div>
   </header>
   <main id="resume" class="resume">
     <h1>Seshankkumar Mallireddigari</h1>

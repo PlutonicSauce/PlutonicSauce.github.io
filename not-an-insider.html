@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e17">
+  <meta name="description" content="Follow the checks behind a signed trade.">
+  <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
+  <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
+  <title>Not An Insider (Just Lucky) | Seshank Mallireddigari</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('portfolio-effects') === 'off') document.documentElement.dataset.effects = 'off';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
+  <script src="./script.js" type="module"></script>
+</head>
+<body class="portfolio-page experience-subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./index.html#home">Seshank</a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html#projects">Work</a>
+        <a href="./playground.html">Playground</a>
+        <a href="./index.html#other-projects">Archive</a>
+        <a href="./index.html#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="site-tools">
+        <button type="button" data-palette-open hidden>Jump <kbd>⌘K</kbd></button>
+        <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+        <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
+      </div>
+      <a class="header-resume" href="./resume.html">Résumé</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Primary">
+          <a href="./index.html#projects">Work</a>
+          <a href="./playground.html">Playground</a>
+          <a href="./index.html#other-projects">Archive</a>
+          <a href="./index.html#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="work case-page">
+      <div class="frame work-frame">
+        <a class="case-back" href="./index.html#projects">All selected work</a>
+        <article class="project-card" id="not-an-insider" aria-labelledby="insider-title">
+          <div class="project-info">
+            <div class="project-overview">
+              <h1 id="insider-title" data-reveal>Not An Insider<br>(Just Lucky)</h1>
+              <p class="project-meta">Fintech prototype</p>
+              <p class="project-description">A prediction-market prototype that checks identity and conflicts of interest before a trade goes through, then records every decision in an auditable trail.</p>
+            </div>
+            <div class="project-notes">
+              <ul class="tech-list" role="list" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>GoDaddy ANS</li></ul>
+              <div class="project-actions"><a href="https://github.com/FluffyCube9343/not-an-insider-just-lucky">Project repository</a></div>
+              <details><summary>Behind the build</summary><div class="project-details"><p>Browser-signed trades pass through signature, replay, identity, affiliation, balance, and timing checks. Decisions are recorded in a hash-chained audit log, including blocked attempts.</p><p>The demo combines GoDaddy’s Agent Name Service, Capital One’s Nessie sandbox, and Supabase. Affiliation checks rely on declared information.</p></div></details>
+            </div>
+          </div>
+          <div class="project-exhibit">
+            <figure class="project-figure diagram-figure">
+              <img src="./assets/wake/trade-path.svg" alt="Trade flow diagram with six checks and the audit log shared by accepted and blocked trades" width="820" height="600" fetchpriority="high" decoding="async">
+              <figcaption>Trade evaluation and audit flow</figcaption>
+            </figure>
+            <div class="project-process">
+              <h2>Follow a trade</h2>
+              <ol role="list">
+                <li><h3>Sign the order</h3><p>The public key in the identity registry verifies the order. A one-use nonce prevents it from being submitted twice.</p></li>
+                <li><h3>Check who can trade</h3><p>The prototype checks registration, declared affiliations, and balance. Orders placed near a declared event are flagged.</p></li>
+                <li><h3>Write the receipt</h3><p>Cleared, flagged, and blocked decisions each go into the same hash-chained audit log.</p></li>
+              </ol>
+              <a href="https://anti-insiderz.vercel.app/">Open the prototype</a>
+            </div>
+          </div>
+        </article>
+<section class="interactive-demo" data-demo="trade" aria-labelledby="demo-title">
+          <div><h2 id="demo-title" data-reveal>Try the trade checks</h2><p>Use sample orders to follow each check and see what gets recorded.</p></div>
+          <div>
+            <form hidden>
+              <label>Scenario <select name="scenario"><option value="valid">Eligible identity</option><option value="restricted">Restricted affiliation</option><option value="timing">Near a declared event</option></select></label>
+              <button type="submit">Run example</button>
+            </form>
+            <p class="sr-only" role="status"></p>
+            <dl data-demo-result aria-label="Example result"></dl>
+            <noscript><p>The walkthrough above explains each step in the workflow.</p></noscript>
+          </div>
+        </section>
+        <nav class="case-next" aria-label="Other projects"><a href="./missionpay.html">Next project <strong>MissionPay Guard</strong></a></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="frame">
+      <div class="contact-main">
+        <div>
+          <h2 data-reveal>Let’s talk.</h2>
+          <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
+          <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
+          <span class="sr-only" data-copy-status role="status"></span>
+        </div>
+        <nav aria-label="Contact and profiles">
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+      </div>
+      <div class="contact-end">
+        <span>Seshank Mallireddigari</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

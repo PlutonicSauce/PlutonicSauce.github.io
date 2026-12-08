@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: custom · redesign: full · genre: editorial · idea: "A personal opening above Fairfax unfolds into three engineering case studies" · vibe: aerial film and warm technical print · posture: mixed/grotesk-heavy/chromatic-rust · hero: photo-led poster and work index · nav: quiet index · footer: large contact line · signature: scroll-led transitions from place to work · motion: scroll-linked */
+/* Hallmark · v2.0.0 · theme: custom · redesign: full · genre: editorial · idea: "A working engineering portfolio, from aerial image to workbench" · vibe: aerial film and warm technical print · posture: mixed/grotesk-heavy/chromatic-rust · hero: fluid aerial poster and case index · nav: index and quick navigation · footer: contact line · signature: copper fluid wake and interactive exhibits · motion: spring and scroll-led */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the introduction needs an exit into every project, so the first pinned view releases into a real work index. */
 /* Hallmark · answered F8 · The opening and case exhibits use the same pinned-media pattern. Text and controls stay in the reading flow. */
 /* Hallmark · answered F15 · Page columns share one gap. Clayzer tabs and circuit timing use compact control gaps. */
@@ -81,7 +81,7 @@
   --settle: cubic-bezier(.2, .65, .25, 1);
 }
 * { box-sizing: border-box; }
-html { overflow-x: clip; scroll-padding-top: 1rem; scrollbar-color: var(--map-edge) var(--night); }
+html { caret-color: var(--link); overflow-x: clip; scroll-padding-top: 1rem; scrollbar-color: var(--map-edge) var(--night); }
 body { overflow-x: clip; margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--body); }
 h1, h2, h3, h4, h5, p, figure, dl, dd, blockquote { margin: 0; }
 h1, h2, h3, h4, h5 { font-family: var(--display); font-weight: 700; line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -291,7 +291,7 @@ details[open] > summary::after { content: "−" / ""; }
   padding: clamp(16px, 2vw, 24px); display: flex; justify-content: space-between; align-items: center;
   gap: 12px 24px; flex-wrap: wrap;
 }
-.clayzer-walkthrough-header h4 { color: var(--ink); font-size: clamp(1.5rem, 2.45vw, 2.35rem); }
+.clayzer-walkthrough-header h2 { color: var(--ink); font-size: clamp(1.5rem, 2.45vw, 2.35rem); }
 .clayzer-walkthrough-header p { max-width: 48ch; margin-top: .25rem; color: var(--muted); font-size: .88rem; }
 .clayzer-tabs {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -322,7 +322,7 @@ details[open] > summary::after { content: "−" / ""; }
 }
 .clayzer-screen figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
 .clayzer-readout { align-self: center; padding: clamp(16px, 3vw, 36px); }
-.clayzer-readout h5 { margin-bottom: .7em; font: 600 1.14rem/1.25 var(--body); }
+.clayzer-readout h3 { margin-bottom: .7em; font: 600 1.14rem/1.25 var(--body); }
 .clayzer-readout p { color: var(--muted); font-size: .94rem; }
 .clayzer-readout .clayzer-experiment { margin-top: .85rem; }
 .clayzer-readout blockquote {
@@ -607,7 +607,7 @@ details[open] > summary::after { content: "−" / ""; }
 }
 .field-observe { background: var(--field-night); }
 .field-verdict { background: var(--field-ground); }
-.field-copy h4 {
+.field-copy h2 {
   font-family: var(--field-name);
   font-weight: 700;
   font-size: clamp(2.55rem, 5.75vw, 5.85rem);
@@ -674,7 +674,7 @@ details[open] > summary::after { content: "−" / ""; }
       top: max(0px, calc((100svh - var(--case-height)) / 2));
     }
     [data-effects="on"] .field-scenes { grid-area: 1 / 1; pointer-events: none; }
-    [data-effects="on"] .field-scenes :is(a, h4, p) { pointer-events: auto; }
+    [data-effects="on"] .field-scenes :is(a, h2, p) { pointer-events: auto; }
     [data-effects="on"] .field-scenes .field-still { display: none; }
     [data-effects="on"] .field-story .field-scene { background: none; }
     [data-effects="on"] .field-scene-frame { min-height: var(--case-height); }
@@ -834,7 +834,7 @@ details[open] > summary::after { content: "−" / ""; }
 .project-fact { border-inline-start: 2px solid var(--link); padding-inline-start: .8rem; }
 .field-story { margin-bottom: clamp(2rem, 4vw, 4rem); }
 .field-story .frame { --frame: min(calc(100% - 3rem), 1240px); }
-.field-story .field-copy h4 { font-size: clamp(2.2rem, 4.8vw, 5.15rem); }
+.field-story .field-copy h2 { font-size: clamp(2.2rem, 4.8vw, 5.15rem); }
 .field-story .field-scene-frame { padding-block: clamp(2rem, 5vw, 4rem); }
 .field-story .field-source { font-size: .86rem; display: inline-block; color: var(--field-muted); }
 .field-story .field-media { padding-inline-end: 2rem; }
@@ -851,7 +851,7 @@ details[open] > summary::after { content: "−" / ""; }
 .project-exhibit .project-figure img { display: block; width: 100%; height: auto; }
 .project-exhibit .project-figure figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
 .project-exhibit .project-process { padding-block: clamp(.75rem, 2.4vw, 2rem); }
-.project-process h4 { font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+.project-process h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 1rem; }
 .project-process ol { margin: 0; padding: 0; list-style: none; counter-reset: process; }
 .project-process li {
   position: relative;
@@ -868,7 +868,7 @@ details[open] > summary::after { content: "−" / ""; }
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.project-process h5 { font-size: clamp(1.04rem, 1.7vw, 1.35rem); }
+.project-process h3 { font-size: clamp(1.04rem, 1.7vw, 1.35rem); }
 .project-process p { color: var(--muted); margin-top: .55rem; }
 .project-process > a { display: inline-flex; align-items: center; min-height: 44px; }
 .project-payment .project-exhibit { grid-template-columns: minmax(0, .76fr) minmax(0, 1.5fr); }

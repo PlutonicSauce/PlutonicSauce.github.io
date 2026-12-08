@@ -1,3 +1,5 @@
+import { mountInterface } from './assets/experience/interface.mjs';
+
 const effectsToggle = document.querySelector('[data-effects-toggle]');
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = Object.assign(new EventTarget(), { matches: systemMotion.matches });
@@ -30,12 +32,55 @@ effectsToggle?.addEventListener('click', () => {
 });
 systemMotion.addEventListener('change', syncEffects);
 syncEffects();
+mountInterface(motion);
+
+if (document.body.classList.contains('portfolio-page')) {
+  import('./assets/experience/motion.mjs').then(({ mountMotion }) => mountMotion(motion));
+}
+
+const activity = document.querySelector('[data-activity]');
+if (activity) import('./assets/experience/activity.mjs').then(({ mountActivity }) => mountActivity(activity));
+const vectorLab = document.querySelector('[data-vector-lab]');
+if (vectorLab) import('./assets/experience/vector.mjs').then(({ mountVectorLab }) => mountVectorLab(vectorLab, motion));
+if (document.querySelector('[data-demo]')) import('./assets/experience/demos.mjs').then(({ mountDemos }) => mountDemos());
+
+const background = document.querySelector('[data-fluid-background]');
+if (background && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
+  let starting = false;
+  const plate = background.querySelector('.opening-camera img');
+  async function startBackground() {
+    if (motion.matches || starting || !plate.complete || !plate.naturalWidth) return;
+    starting = true;
+    try {
+      const { mountFlow } = await import('./assets/wake/flow.mjs');
+      if (motion.matches) {
+        starting = false;
+        return;
+      }
+      const dispose = await mountFlow(background, motion);
+      addEventListener('pagehide', event => {
+        if (!event.persisted) dispose?.();
+      });
+    } catch {
+      // The aerial photograph is the static rendering of this scene.
+    }
+  }
+  background.addEventListener('pointermove', startBackground, {passive: true});
+  background.addEventListener('pointerdown', startBackground, {passive: true});
+}
 
 const circuit = document.querySelector('[data-project-lap]');
 if (circuit) {
-  import('./assets/lap/game.mjs').then(({ mountLap }) => mountLap(circuit, motion)).catch(() => {
-    // The project links are available if the interactive track cannot load.
-  });
+  const garage = circuit.closest('details');
+  function loadLap() {
+    if (garage && !garage.open) return;
+    garage?.removeEventListener('toggle', loadLap);
+    import('./assets/lap/game.mjs').then(({ mountLap }) => mountLap(circuit, motion)).catch(() => {
+      // The project links are available if the interactive track cannot load.
+    });
+  }
+  garage?.addEventListener('toggle', loadLap);
+  loadLap();
 }
 
 const mobileMenu = document.querySelector('.mobile-nav');
@@ -60,13 +105,13 @@ if ('IntersectionObserver' in window && navigation.length) {
     const distance = section => Math.abs(section.getBoundingClientRect().top - 80);
     const current = [...visible].sort((first, second) => distance(first) - distance(second))[0];
     for (const link of navigation) {
-      if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      if (current && link.pathname === location.pathname && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }, { threshold: .03 });
   for (const link of navigation) {
     const target = document.getElementById(link.hash.slice(1));
-    if (target) sections.observe(target);
+    if (target && link.pathname === location.pathname) sections.observe(target);
   }
 }
 
@@ -182,4 +227,10 @@ if (walkthrough) {
 
   showStep(0);
   tabList.hidden = false;
+}
+
+// Older links to individual Clayzer screens still reach the corresponding case page.
+const caseFragments = new Set(['#clayzer-product', '#field-observe', '#clayzer-step-case', '#clayzer-step-claims', '#clayzer-step-compare']);
+if (document.body.classList.contains('experience-home') && caseFragments.has(location.hash)) {
+  location.replace('./clayzer.html' + location.hash);
 }

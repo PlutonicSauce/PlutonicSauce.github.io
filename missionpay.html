@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e17">
+  <meta name="description" content="Review a payment case from intake to approval.">
+  <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
+  <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
+  <title>MissionPay Guard | Seshank Mallireddigari</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('portfolio-effects') === 'off') document.documentElement.dataset.effects = 'off';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
+  <script src="./script.js" type="module"></script>
+</head>
+<body class="portfolio-page experience-subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./index.html#home">Seshank</a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html#projects">Work</a>
+        <a href="./playground.html">Playground</a>
+        <a href="./index.html#other-projects">Archive</a>
+        <a href="./index.html#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="site-tools">
+        <button type="button" data-palette-open hidden>Jump <kbd>⌘K</kbd></button>
+        <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+        <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
+      </div>
+      <a class="header-resume" href="./resume.html">Résumé</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Primary">
+          <a href="./index.html#projects">Work</a>
+          <a href="./playground.html">Playground</a>
+          <a href="./index.html#other-projects">Archive</a>
+          <a href="./index.html#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="work case-page">
+      <div class="frame work-frame">
+        <a class="case-back" href="./index.html#projects">All selected work</a>
+        <article class="project-card project-payment" id="missionpay" aria-labelledby="missionpay-title">
+          <div class="project-info">
+            <div class="project-overview">
+              <h1 id="missionpay-title" data-reveal>MissionPay Guard</h1>
+              <p class="project-meta">Govtech UI prototype</p>
+              <p class="project-description">A payment-review interface that brings document intake, extraction review, risk checks, and approval workflows into one workspace.</p>
+            </div>
+            <div class="project-notes">
+              <ul class="tech-list" role="list" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li></ul>
+              <div class="project-actions"><a href="https://github.com/saumitg26/MissionPay-Guard">Project repository</a></div>
+              <details><summary>Behind the build</summary><div class="project-details"><p>The interface follows a payment case from intake through extraction, packet conversion, risk review, and approval. It includes dashboards and audit-review screens.</p><p>The featured repository contains a frontend prototype with mock data. Its design-to-data specification maps the screens to planned backend integrations.</p></div></details>
+            </div>
+          </div>
+          <div class="project-exhibit">
+            <figure class="project-figure interface-figure">
+              <div class="interface-matte"><img src="./assets/wake/missionpay.webp" alt="MissionPay Guard dashboard showing a payment queue, status summaries, and review activity with mock data" width="1068" height="708" fetchpriority="high" decoding="async"></div>
+              <figcaption><span>Payment operations dashboard with mock data</span> <a class="figure-link" href="./assets/wake/missionpay.webp">View full screenshot</a></figcaption>
+            </figure>
+            <div class="project-process">
+              <h2>Follow a payment</h2>
+              <ol role="list">
+                <li><h3>Intake and extraction</h3><p>The interface brings incoming documents into a case and gives reviewers a place to check extracted information.</p></li>
+                <li><h3>Packet and risk review</h3><p>The case moves through packet conversion and risk checks before a reviewer decides what happens next.</p></li>
+                <li><h3>Approval and audit</h3><p>Approval and audit-review screens show the case’s status and review activity.</p></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+<section class="interactive-demo" data-demo="payment" aria-labelledby="demo-title">
+          <div><h2 id="demo-title" data-reveal>Review a sample payment</h2><p>Use a sample case to see how the evidence changes the review outcome.</p></div>
+          <div>
+            <form hidden>
+              <label>Scenario <select name="scenario"><option value="matched">Matching invoice</option><option value="mismatch">Total discrepancy</option><option value="missing">Missing attachment</option></select></label>
+              <button type="submit">Run example</button>
+            </form>
+            <p class="sr-only" role="status"></p>
+            <dl data-demo-result aria-label="Example result"></dl>
+            <noscript><p>The walkthrough above explains each step in the workflow.</p></noscript>
+          </div>
+        </section>
+        <nav class="case-next" aria-label="Other projects"><a href="./clayzer.html">Next project <strong>Clayzer</strong></a></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="frame">
+      <div class="contact-main">
+        <div>
+          <h2 data-reveal>Let’s talk.</h2>
+          <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
+          <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
+          <span class="sr-only" data-copy-status role="status"></span>
+        </div>
+        <nav aria-label="Contact and profiles">
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+      </div>
+      <div class="contact-end">
+        <span>Seshank Mallireddigari</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
