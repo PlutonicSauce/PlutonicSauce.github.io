@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122124">
+  <meta name="theme-color" content="#211e17">
   <meta name="description" content="Seshank Mallireddigari, a computer science student at George Mason University. Selected engineering projects, experiments, and résumé.">
   <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
   <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
   <title>Seshank Mallireddigari | Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/wake/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/wake/antonio.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" type="module"></script>
 </head>
@@ -18,18 +17,21 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="wordmark" href="#home"><span class="grid-mark" aria-hidden="true"></span>Seshank</a>
+      <a class="wordmark" href="#home">Seshank</a>
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#projects">Work</a>
+        <a href="#project-lap">Play</a>
         <a href="#other-projects">Archive</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
       <a class="header-resume" href="./resume.html">Résumé</a>
       <details class="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Primary">
           <a href="#projects">Work</a>
+          <a href="#project-lap">Play</a>
           <a href="#other-projects">Archive</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
@@ -38,57 +40,66 @@
     </div>
   </header>
   <main id="main">
-    <section class="starting-grid" id="home" aria-labelledby="intro-title">
-      <div class="frame project-lap" id="project-lap" aria-labelledby="lap-title" data-project-lap>
-        <div class="lap-intro">
-          <h1 id="intro-title"><span>Seshank</span> <span>Mallireddigari</span></h1>
-          <p>I study computer science at George Mason University.</p>
-          <div class="lap-actions" data-lap-actions hidden>
-            <div class="lap-start-controls">
-              <button type="button" class="lap-play" data-lap-play>Start lap</button>
-              <button type="button" class="lap-reset" data-lap-reset hidden>Reset</button>
-            </div>
-            <p>Drive through three project checkpoints.</p>
-          </div>
-          <div class="lap-shortcuts">
-            <a href="#projects">Browse the work</a>
-            <button type="button" data-effects-toggle aria-pressed="false" hidden>Effects</button>
-          </div>
+    <div class="field-story">
+      <div class="field-camera" aria-hidden="true">
+        <div class="field-landscape">
+          <img src="./assets/wake/kern-fields.webp" srcset="./assets/wake/kern-fields-small.webp 900w, ./assets/wake/kern-fields.webp 1800w" sizes="100vw" width="1800" height="1100" alt="" fetchpriority="high">
         </div>
-        <div class="lap-stage" data-lap-stage role="group" tabindex="-1" aria-label="Lap controls" aria-describedby="lap-instructions" hidden>
-          <div class="circuit-map">
-            <div class="circuit-label"><h2 id="lap-title">Take a lap</h2><span>Time trial</span></div>
-            <canvas width="820" height="380" aria-hidden="true"></canvas>
-            <div class="lap-meter" aria-hidden="true">
-              <div class="lap-progress" data-lap-progress></div>
-            </div>
-          </div>
-          <div class="lap-footer">
-            <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Tap Drive to accelerate. Hold Left or Right to steer.</span></p>
-            <dl class="lap-times" aria-live="off">
-              <div><dt>Lap</dt><dd data-lap-time>0.00 s</dd></div>
-              <div><dt>Progress</dt><dd data-lap-distance>0%</dd></div>
-              <div><dt>Best</dt><dd data-lap-best>None</dd></div>
-            </dl>
-          </div>
-          <div class="lap-controls" data-lap-controls aria-label="Driving controls" role="group">
-            <button type="button" data-lap-input="left" disabled>Left</button>
-            <button type="button" data-lap-input="brake" disabled>Brake</button>
-            <button type="button" data-lap-input="throttle" aria-pressed="false" disabled>Drive</button>
-            <button type="button" data-lap-input="right" disabled>Right</button>
-          </div>
+        <div class="field-viewfinder"></div>
+        <div class="field-media field-sample">
+          <img src="./assets/wake/clayzer-greenhouses.webp" alt="" width="512" height="512" decoding="async">
         </div>
-        <div class="lap-checkpoints">
-          <h2>Project checkpoints</h2>
-          <ol aria-label="Project checkpoints" role="list">
-            <li data-lap-checkpoint data-lap-note="Checks aerial image captions against independent evidence."><a href="#clayzer">Clayzer</a><span class="lap-split" data-lap-cleared hidden></span></li>
-            <li data-lap-checkpoint data-lap-note="Checks whether a trade should go through and records the decision."><a href="#not-an-insider">Not An Insider (Just Lucky)</a><span class="lap-split" data-lap-cleared hidden></span></li>
-            <li data-lap-checkpoint data-lap-note="Brings payment review and approval into one workspace."><a href="#missionpay">MissionPay Guard</a><span class="lap-split" data-lap-cleared hidden></span></li>
-          </ol>
-          <p class="lap-status" role="status" data-lap-status></p>
+        <div class="field-media field-report">
+          <img src="./assets/wake/clayzer-claims.webp" alt="" width="1136" height="755" decoding="async">
         </div>
       </div>
-    </section>
+
+      <div class="field-scenes">
+        <section class="field-scene field-opening" id="home" aria-labelledby="intro-title">
+          <div class="frame field-opening-frame">
+            <div class="field-identity">
+              <h1 id="intro-title"><span>Seshank</span> <span>Mallireddigari</span></h1>
+              <p>I study computer science at George Mason University.</p>
+              <div class="opening-links">
+                <a class="field-action" href="#field-observe"><span>Follow the image</span><span class="field-arrow" aria-hidden="true">↓</span></a>
+                <a href="#projects">Browse the work</a>
+              </div>
+            </div>
+            <div class="field-credit">
+              <span>Kern County, California</span>
+              <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer">USDA NAIP aerial imagery</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="field-scene field-observe" id="field-observe" aria-labelledby="field-observe-title">
+          <div class="frame field-scene-frame">
+            <div class="field-copy">
+              <h2 id="field-observe-title">“A large solar array”</h2>
+              <p>That’s what the model saw in this aerial image of Kern County.</p>
+            </div>
+            <figure class="field-still">
+              <img src="./assets/wake/clayzer-greenhouses.webp" width="512" height="512" alt="White greenhouse rows next to a road in the evaluated image" loading="lazy" decoding="async">
+              <figcaption>The June 2022 image used in the evaluation</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="field-scene field-verdict" aria-labelledby="field-verdict-title">
+          <div class="frame field-scene-frame">
+            <div class="field-copy">
+              <h2 id="field-verdict-title">They’re greenhouses.</h2>
+              <p>Clayzer checked the caption against independent reference labels and flagged the solar-array claim as contradicted.</p>
+              <a class="field-action" href="#clayzer-product">See how Clayzer works <span class="field-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="field-still">
+              <img src="./assets/wake/clayzer-claims.webp" width="1136" height="755" alt="Clayzer run report marking the solar-array claim contradicted" loading="lazy" decoding="async">
+              <figcaption>Clayzer’s recorded claim review</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
 
     <section class="work light" id="projects" aria-labelledby="projects-title">
       <div class="frame">
@@ -206,6 +217,57 @@
             <details><summary>Behind the build</summary><div class="project-details"><p>The interface follows a payment case from intake through extraction, packet conversion, risk review, and approval. It includes dashboards and audit-review screens.</p><p>The featured repository contains a frontend prototype with mock data. Its design-to-data specification maps the screens to planned backend integrations.</p></div></details>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="starting-grid" aria-labelledby="lap-title">
+      <div class="frame project-lap" id="project-lap" data-project-lap>
+        <div class="lap-intro">
+          <h2 id="lap-title">Take a lap</h2>
+          <p>A time trial inspired by my time running sim race control.</p>
+          <div class="lap-actions" data-lap-actions hidden>
+            <div class="lap-start-controls">
+              <button type="button" class="lap-play" data-lap-play>Start lap</button>
+              <button type="button" class="lap-reset" data-lap-reset hidden>Reset</button>
+            </div>
+            <p>Drive through three project checkpoints.</p>
+          </div>
+          <div class="lap-shortcuts">
+            <a href="#projects">Back to selected work</a>
+          </div>
+        </div>
+        <div class="lap-stage" data-lap-stage role="group" tabindex="-1" aria-label="Lap controls" aria-describedby="lap-instructions" hidden>
+          <div class="circuit-map">
+            <div class="circuit-label"><span>Time trial</span></div>
+            <canvas width="820" height="380" aria-hidden="true"></canvas>
+            <div class="lap-meter" aria-hidden="true">
+              <div class="lap-progress" data-lap-progress></div>
+            </div>
+          </div>
+          <div class="lap-footer">
+            <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Tap Drive to accelerate. Hold Left or Right to steer.</span></p>
+            <dl class="lap-times" aria-live="off">
+              <div><dt>Lap</dt><dd data-lap-time>0.00 s</dd></div>
+              <div><dt>Progress</dt><dd data-lap-distance>0%</dd></div>
+              <div><dt>Best</dt><dd data-lap-best>None</dd></div>
+            </dl>
+          </div>
+          <div class="lap-controls" data-lap-controls aria-label="Driving controls" role="group">
+            <button type="button" data-lap-input="left" disabled>Left</button>
+            <button type="button" data-lap-input="brake" disabled>Brake</button>
+            <button type="button" data-lap-input="throttle" aria-pressed="false" disabled>Drive</button>
+            <button type="button" data-lap-input="right" disabled>Right</button>
+          </div>
+        </div>
+        <div class="lap-checkpoints">
+          <h2>Project checkpoints</h2>
+          <ol aria-label="Project checkpoints" role="list">
+            <li data-lap-checkpoint data-lap-note="Checks aerial image captions against independent evidence."><a href="#clayzer">Clayzer</a><span class="lap-split" data-lap-cleared hidden></span></li>
+            <li data-lap-checkpoint data-lap-note="Checks whether a trade should go through and records the decision."><a href="#not-an-insider">Not An Insider (Just Lucky)</a><span class="lap-split" data-lap-cleared hidden></span></li>
+            <li data-lap-checkpoint data-lap-note="Brings payment review and approval into one workspace."><a href="#missionpay">MissionPay Guard</a><span class="lap-split" data-lap-cleared hidden></span></li>
+          </ol>
+          <p class="lap-status" role="status" data-lap-status></p>
+        </div>
       </div>
     </section>
 
