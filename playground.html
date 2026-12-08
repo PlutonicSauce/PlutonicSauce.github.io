@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e17">
+  <meta name="description" content="Fluid graphics, interactive vector fields, and a few things to take apart.">
+  <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
+  <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
+  <title>Playground | Seshank Mallireddigari</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./assets/experience/bootstrap.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
+  <script src="./script.js" type="module"></script>
+</head>
+<body class="portfolio-page experience-subpage playground-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./index.html#home">Seshank</a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html#projects">Work</a>
+        <a href="./playground.html">Playground</a>
+        <a href="./index.html#other-projects">Archive</a>
+        <a href="./index.html#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="site-tools">
+        <button type="button" data-palette-open hidden>Jump <kbd>⌘K</kbd></button>
+        <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+        <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
+      </div>
+      <a class="header-resume" href="./resume.html">Résumé</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Primary">
+          <a href="./index.html#projects">Work</a>
+          <a href="./playground.html">Playground</a>
+          <a href="./index.html#other-projects">Archive</a>
+          <a href="./index.html#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="lab-hero" aria-labelledby="lab-title">
+      <div class="frame">
+        <h1 id="lab-title" data-reveal>Playground</h1>
+        <p>Experiments in fluid motion and numerical fields.</p>
+        <a href="#wake-study">Try Wake Study</a>
+      </div>
+    </section>
+    <div class="frame lab-frame">
+        <details class="graphics-study" id="wake-study">
+          <summary><img src="./assets/wake/surface.webp" width="1240" height="860" loading="lazy" decoding="async" alt=""><span><strong>Wake Study</strong><span>Interactive graphics experiment</span></span></summary>
+          <div class="study-scene" data-scene data-view="surface">
+            <div class="plate-stack">
+              <img class="surface-plate" src="./assets/wake/surface.webp" width="1240" height="860" alt="Curved metal form with fine streamlines around it" loading="lazy" decoding="async">
+              <img class="thermal-plate" src="./assets/wake/thermal.webp" width="1240" height="860" alt="" decoding="async" loading="lazy">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="scene-controls">
+              <span class="scene-name"><span class="scene-guide" hidden><span class="pointer-instruction">Move to disturb the flow</span><span class="touch-instruction">Tap to disturb the flow</span></span></span>
+              <button type="button" data-view-toggle hidden aria-pressed="false">Thermal view <span aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </details>
+
+      <section class="vector-lab" aria-labelledby="field-title" data-vector-lab>
+        <div>
+          <h2 class="edition-heading" id="field-title" data-reveal>Vector field</h2>
+          <p>Change the direction and curl to see how particles follow the resulting velocity field.</p>
+          <form data-vector-controls hidden>
+            <label>Direction <input name="direction" type="range" min="0" max="360" value="35"></label>
+            <label>Curl <input name="curl" type="range" min="-100" max="100" value="52"></label>
+            <button data-vector-toggle type="button" aria-pressed="false">Start flow</button>
+            <button type="reset">Reset field</button>
+          </form>
+        </div>
+        <canvas width="720" height="480" role="img" aria-label="Streamlines computed from the selected vector field"></canvas>
+      </section>
+      <p class="lab-hint"><a href="#garage">Check the unmarked bay</a></p>
+    </div>
+    <details class="garage" id="garage">
+      <summary>Service bay</summary>
+    <section class="starting-grid" aria-labelledby="lap-title">
+      <div class="frame project-lap" id="project-lap" data-project-lap>
+        <div class="lap-intro">
+          <h2 id="lap-title">Take a lap</h2>
+          <p>A time trial inspired by my time running sim race control.</p>
+          <div class="lap-actions" data-lap-actions hidden>
+            <div class="lap-start-controls">
+              <button type="button" class="lap-play" data-lap-play>Start lap</button>
+              <button type="button" class="lap-reset" data-lap-reset hidden>Reset</button>
+            </div>
+            <p>Drive through three project checkpoints.</p>
+          </div>
+          <div class="lap-shortcuts">
+            <a href="#projects">Back to selected work</a>
+          </div>
+        </div>
+        <div class="lap-stage" data-lap-stage role="group" tabindex="-1" aria-label="Lap controls" aria-describedby="lap-instructions" hidden>
+          <div class="circuit-map">
+            <div class="circuit-label"><span>Time trial</span></div>
+            <canvas width="820" height="380" aria-hidden="true"></canvas>
+            <div class="lap-meter" aria-hidden="true">
+              <div class="lap-progress" data-lap-progress></div>
+            </div>
+          </div>
+          <div class="lap-footer">
+            <p id="lap-instructions"><span class="lap-key-instructions">↑ or W to drive. ← → or A/D to steer.</span><span class="lap-touch-instructions">Tap Drive to accelerate. Hold Left or Right to steer.</span></p>
+            <dl class="lap-times" aria-live="off">
+              <div><dt>Lap</dt><dd data-lap-time>0.00 s</dd></div>
+              <div><dt>Progress</dt><dd data-lap-distance>0%</dd></div>
+              <div><dt>Best</dt><dd data-lap-best>None</dd></div>
+            </dl>
+          </div>
+          <div class="lap-controls" data-lap-controls aria-label="Driving controls" role="group">
+            <button type="button" data-lap-input="left" disabled>Left</button>
+            <button type="button" data-lap-input="brake" disabled>Brake</button>
+            <button type="button" data-lap-input="throttle" aria-pressed="false" disabled>Drive</button>
+            <button type="button" data-lap-input="right" disabled>Right</button>
+          </div>
+        </div>
+        <div class="lap-checkpoints">
+          <h2>Project checkpoints</h2>
+          <ol aria-label="Project checkpoints" role="list">
+            <li data-lap-checkpoint data-lap-note="Checks aerial image captions against independent evidence."><a href="./clayzer.html">Clayzer</a><span class="lap-split" data-lap-cleared hidden></span></li>
+            <li data-lap-checkpoint data-lap-note="Checks whether a trade should go through and records the decision."><a href="./not-an-insider.html">Not An Insider (Just Lucky)</a><span class="lap-split" data-lap-cleared hidden></span></li>
+            <li data-lap-checkpoint data-lap-note="Brings payment review and approval into one workspace."><a href="./missionpay.html">MissionPay Guard</a><span class="lap-split" data-lap-cleared hidden></span></li>
+          </ol>
+          <p class="lap-status" role="status" data-lap-status></p>
+        </div>
+      </div>
+    </section>
+
+
+    </details>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="frame">
+      <div class="contact-main">
+        <div>
+          <h2 data-reveal>Let’s talk.</h2>
+          <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
+          <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
+          <span class="sr-only" data-copy-status role="status"></span>
+        </div>
+        <nav aria-label="Contact and profiles">
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+      </div>
+      <div class="contact-end">
+        <span>Seshank Mallireddigari</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

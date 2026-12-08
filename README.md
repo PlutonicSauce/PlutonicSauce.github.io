@@ -1,3 +1,5 @@
+For this site’s project catalog and GitHub Actions setup, see [Portfolio maintenance](PORTFOLIO.md).
+
 What is this?
 =============
 

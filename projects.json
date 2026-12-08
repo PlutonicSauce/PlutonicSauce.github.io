@@ -1,0 +1,74 @@
+[
+  {
+    "repository": "PlutonicSauce/Outage-Receipt",
+    "repositoryId": 1464979175,
+    "title": "Outage Receipt",
+    "description": "A Mac power recorder and browser tool that compare when devices returned to external power with a reported restoration time.",
+    "technologies": [
+      "Swift",
+      "TypeScript",
+      "Vite"
+    ],
+    "year": 2026,
+    "github": "https://github.com/PlutonicSauce/Outage-Receipt",
+    "demo": "https://outage-receipt.vercel.app/"
+  },
+  {
+    "repository": "PlutonicSauce/second-sun",
+    "repositoryId": 1463196948,
+    "title": "Second Sun",
+    "description": "A scheduling prototype for shared light rooms. It compares how different booking policies divide access when the power budget drops.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Vite"
+    ],
+    "year": 2026,
+    "github": "https://github.com/PlutonicSauce/second-sun",
+    "demo": "https://second-sun-rho.vercel.app/"
+  },
+  {
+    "repository": "PlutonicSauce/chronicle",
+    "repositoryId": 1307212644,
+    "title": "Chronicle",
+    "description": "A searchable engineering memory for coding agents that links decisions, rejected approaches, and the changes that followed.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "CockroachDB",
+      "Next.js"
+    ],
+    "year": 2026,
+    "github": "https://github.com/PlutonicSauce/chronicle",
+    "demo": null
+  },
+  {
+    "repository": "PlutonicSauce/reel-ledger",
+    "repositoryId": 1350754462,
+    "title": "Reel Ledger",
+    "description": "A tool that checks video and captions against delivery specs and rights contracts, then traces each check back to its source clause.",
+    "technologies": [
+      "Python",
+      "Gemini",
+      "FFmpeg"
+    ],
+    "year": 2026,
+    "github": "https://github.com/PlutonicSauce/reel-ledger",
+    "demo": null
+  },
+  {
+    "repository": "PlutonicSauce/churn-ml-pipeline",
+    "repositoryId": 1150758101,
+    "title": "Churn Prediction Pipeline",
+    "description": "A telecom churn project that takes customer records through feature engineering and model training to a prediction API.",
+    "technologies": [
+      "Python",
+      "LightGBM",
+      "MLflow",
+      "FastAPI"
+    ],
+    "year": 2026,
+    "github": "https://github.com/PlutonicSauce/churn-ml-pipeline",
+    "demo": null
+  }
+]

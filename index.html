@@ -1,68 +1,255 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects by Seshank. Explore the work, the ideas behind it, and how it was built.">
-  <meta name="theme-color" content="#bda0ff"><title>Seshank — Projects</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e17">
+  <meta name="description" content="Seshank Mallireddigari, a computer science student at George Mason University. Selected engineering projects, experiments, and résumé.">
+  <meta property="og:title" content="Seshank Mallireddigari | Portfolio">
+  <meta property="og:description" content="Selected engineering work and experiments by Seshank Mallireddigari.">
+  <title>Seshank Mallireddigari | Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css"><script src="./script.js" defer></script>
+  <link rel="preload" href="./assets/wake/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./assets/experience/bootstrap.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./experience.css">
+  <script src="./script.js" type="module"></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <a class="home" href="#home" aria-label="Seshank, home">s<span>↗</span></a>
-    <a class="header-label" href="#projects">EXPLORE MY PROJECTS ↘</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span class="menu-word">MENU</span><span class="menu-icon"><i></i><i></i></span></button>
-  </header>
-  <nav id="navigation" class="navigation" aria-label="Main navigation" inert>
-    <p class="eyebrow">TAKE A LOOK AROUND</p>
-    <a href="#projects"><span>01</span>Projects</a><a href="#about"><span>02</span>About</a><a href="#home"><span>03</span>Home</a>
-    <p class="nav-bottom">A PERSONAL SPACE. ALWAYS EVOLVING.</p>
-  </nav>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-top"><span>PROJECT PORTFOLIO / VOL. 01</span><span>CODE. CURIOSITY. CRAFT. ↗</span></div>
-      <h1 id="hero-title">SESHANK<span class="title-dot" aria-hidden="true">↗</span></h1>
-      <div class="hero-stage">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-copy"><p>Ideas into<br><em>projects.</em></p><a class="round-link" href="#projects"><span>EXPLORE THE WORK</span><span class="circle">↘</span></a></div>
-        <span class="vertical-note">IDEAS IN MOTION — ALWAYS</span>
-        <div class="hero-stamp" aria-hidden="true">s↗</div>
+<body class="portfolio-page experience-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#home">Seshank</a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#projects">Work</a>
+        <a href="./playground.html">Playground</a>
+        <a href="#other-projects">Archive</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="site-tools">
+        <button type="button" data-palette-open hidden>Jump <kbd>⌘K</kbd></button>
+        <button type="button" data-theme-toggle aria-pressed="false" hidden>Dark theme</button>
+        <button type="button" class="header-effects" data-effects-toggle aria-pressed="false" hidden>Effects</button>
       </div>
-      <div class="hero-bottom"><span>THE THINGS I MAKE. THE IDEAS BEHIND THEM.</span><a href="#projects">VIEW PROJECTS <span>↓</span></a></div>
-    </section>
-    <section class="projects section" id="projects" aria-labelledby="projects-title">
-      <div class="section-marker"><span>01 / PROJECTS</span><span>IDEAS, BUILT.</span></div>
-      <div class="projects-heading"><h2 id="projects-title">Selected <em>work.</em></h2><p>From geospatial AI to payment workflows.</p></div>
-      <article class="project-card" id="clayzer">
-        <div class="project-cover cover-clayzer" aria-hidden="true"><span class="cover-kicker">01 / GEOSPATIAL AI</span><strong>CLAYZER<span>EVIDENCE, FROM ABOVE.</span></strong><div class="cover-caption"><span>FIRST PLACE / AWS BREAKING BARRIERS</span><span>↗</span></div></div>
-        <div class="project-info"><div class="project-meta"><span>GEOSPATIAL AI / TEAM PROJECT</span><span>1ST PLACE OVERALL · NOV 2026</span></div><h3>Clayzer</h3><p>A geospatial AI evaluation platform that checks whether descriptions of aerial imagery are supported by independent reference data.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>Amazon Bedrock</li><li>AWS</li></ul>
-          <div class="project-links"><a href="https://github.com/PlutonicSauce/Clayzer" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a></div>
-          <details><summary>Behind the build <span aria-hidden="true">+</span></summary><div class="project-details"><p>Built with a six-person team for the Clay Earth Dataset Foundry track, winning first place overall at the AWS Breaking Barriers Hackathon in Washington, DC.</p><p>I contributed to caption scoring and evidence-aware reports, offline replay, and the accessible public interface. The evaluation distinguishes supported, contradicted, and unverifiable claims, so missing evidence is not mistaken for a definitive answer.</p><p>Cover imagery: USDA National Agriculture Imagery Program (NAIP), public domain.</p></div></details>
+      <a class="header-resume" href="./resume.html">Résumé</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Primary">
+          <a href="#projects">Work</a>
+          <a href="./playground.html">Playground</a>
+          <a href="#other-projects">Archive</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <div class="opening-story" data-fluid-background>
+      <div class="opening-camera" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./assets/wake/fairfax-campus-small.webp">
+          <img src="./assets/wake/fairfax-campus.webp" width="1800" height="1145" alt="" fetchpriority="high">
+        </picture>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="opening-scenes">
+        <section class="field-scene field-opening" id="home" aria-labelledby="intro-title">
+          <div class="frame field-opening-frame">
+            <div class="field-identity">
+              <h1 id="intro-title"><span>Seshank</span> <span>Mallireddigari</span></h1>
+              <p>I study computer science at George Mason University.</p>
+              <div class="opening-links">
+                <a class="field-action" href="#projects"><span>Browse the work</span><span class="field-arrow" aria-hidden="true">↓</span></a>
+                <a href="./playground.html">Explore the playground</a>
+              </div>
+            </div>
+            <div class="field-credit">
+              <span>George Mason University, Fairfax, Virginia</span>
+              <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer">USDA NAIP aerial imagery</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="opening-index" id="projects" aria-labelledby="projects-title">
+          <div class="frame opening-index-frame">
+            <h2 id="projects-title" data-reveal>Selected work</h2>
+            <ol class="work-index" role="list">
+              <li><a href="./clayzer.html" data-preview="./assets/wake/clayzer-case.webp"><span>Clayzer</span><span>Aerial image evaluation</span></a></li>
+              <li><a href="./not-an-insider.html" data-preview="./assets/wake/trade-preview.webp"><span>Not An Insider (Just Lucky)</span><span>Trade clearance</span></a></li>
+              <li><a href="./missionpay.html" data-preview="./assets/wake/missionpay.webp"><span>MissionPay Guard</span><span>Payment review</span></a></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="edition-work" aria-labelledby="edition-title">
+      <div class="frame">
+        <h2 class="edition-heading" id="edition-title" data-reveal>Inside the work</h2>
+        <div class="edition-cases">
+          <article class="project-card edition-case" id="clayzer">
+            <a class="case-photo" href="./clayzer.html" data-preview="./assets/wake/clayzer-case.webp">
+              <img src="./assets/wake/clayzer-case.webp" alt="" width="1136" height="755" loading="lazy" decoding="async">
+              <span class="sr-only">Open Clayzer</span>
+            </a>
+            <div class="case-caption">
+              <h3 data-reveal><a href="./clayzer.html">Clayzer</a></h3>
+              <p>Check an aerial caption against independent evidence.</p>
+            </div>
+          </article>
+          <article class="project-card edition-case" id="not-an-insider">
+            <a class="case-photo" href="./not-an-insider.html" data-preview="./assets/wake/trade-preview.webp">
+              <img src="./assets/wake/trade-path.svg" alt="" width="820" height="600" loading="lazy" decoding="async">
+              <span class="sr-only">Open Not An Insider (Just Lucky)</span>
+            </a>
+            <div class="case-caption">
+              <h3 data-reveal><a href="./not-an-insider.html">Not An Insider (Just Lucky)</a></h3>
+              <p>Follow the checks behind a signed trade.</p>
+            </div>
+          </article>
+          <article class="project-card edition-case" id="missionpay">
+            <a class="case-photo" href="./missionpay.html" data-preview="./assets/wake/missionpay.webp">
+              <img src="./assets/wake/missionpay.webp" alt="" width="1068" height="708" loading="lazy" decoding="async">
+              <span class="sr-only">Open MissionPay Guard</span>
+            </a>
+            <div class="case-caption">
+              <h3 data-reveal><a href="./missionpay.html">MissionPay Guard</a></h3>
+              <p>Review a payment case from intake to approval.</p>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="project-card" id="not-an-insider">
-        <div class="project-cover cover-insider" aria-hidden="true"><span class="cover-kicker">02 / PREDICTION MARKETS</span><strong>NOT AN<br>INSIDER<span>(JUST LUCKY)</span></strong><div class="cover-caption"><span>IDENTITY → TRADE → AUDIT</span><span>↗</span></div></div>
-        <div class="project-info"><div class="project-meta"><span>FINTECH / FULL STACK</span><span>FEATURED PROJECT</span></div><h3>Not An Insider<br>(Just Lucky)</h3><p>A prediction-market prototype that checks identity and conflicts of interest before a trade goes through, then records every decision in an auditable trail.</p><ul class="tags" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>GoDaddy ANS</li></ul>
-          <div class="project-links"><a href="https://github.com/FluffyCube9343/not-an-insider-just-lucky" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a></div>
-          <details><summary>Behind the build <span aria-hidden="true">+</span></summary><div class="project-details"><p>Browser-signed trades pass through signature, replay, identity, affiliation, balance, and timing checks. Decisions are recorded in a hash-chained audit log, including blocked attempts.</p><p>The demo combines GoDaddy’s Agent Name Service, Capital One’s Nessie sandbox, and Supabase. Affiliation checks currently rely on declared information.</p></div></details>
-        </div>
-      </article>
-      <article class="project-card" id="missionpay">
-        <div class="project-cover cover-mission" aria-hidden="true"><span class="cover-kicker">03 / PAYMENT OPERATIONS</span><strong>MISSION<br>PAY<span>GUARD.</span></strong><div class="cover-caption"><span>REVIEW. VALIDATE. APPROVE.</span><span>↗</span></div></div>
-        <div class="project-info"><div class="project-meta"><span>GOVTECH / PRODUCT INTERFACE</span><span>UI PROTOTYPE</span></div><h3>MissionPay Guard</h3><p>A payment-review interface that brings document intake, extraction review, risk checks, and approval workflows into one workspace.</p><ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li></ul>
-          <div class="project-links"><a href="https://github.com/saumitg26/MissionPay-Guard" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a></div>
-          <details><summary>Behind the build <span aria-hidden="true">+</span></summary><div class="project-details"><p>The interface follows a payment case from intake through extraction, packet conversion, risk review, and approval. It includes dashboards and audit-review screens.</p><p>This repository contains a frontend prototype using mock data. Its design-to-data specification maps the screens to planned backend integrations.</p></div></details>
-        </div>
-      </article>
-      <a class="github-all" href="https://github.com/PlutonicSauce?tab=repositories" target="_blank" rel="noopener noreferrer">More work on my GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="section-marker"><span>02 / ABOUT ME</span><span>MORE THAN A NAME</span></div>
-      <h2 id="about-title">Hello there.<br>I'm <em>Seshank.</em><span class="asterisk" aria-hidden="true">✳</span></h2>
-      <div class="about-bottom"><span class="small-mark" aria-hidden="true">s↗</span><div><p>This is where I share my projects and the ideas behind them.</p></div></div>
+    <section class="identity-section" id="about" aria-labelledby="about-title">
+      <div class="frame">
+        <header class="edition-intro">
+          <h2 class="edition-heading" id="about-title" data-reveal>How I’m wired</h2>
+          <p>I study computer science and data analytics, run sim-racing sessions, and build tools that make decisions easier to inspect.</p>
+        </header>
+        <div class="blueprint" data-blueprint>
+          <div class="blueprint-map" aria-label="Explore my engineering background">
+            <a class="blueprint-node" href="#bp-education" aria-controls="bp-education"><span>01</span> Education</a>
+            <a class="blueprint-node" href="#bp-evidence" aria-controls="bp-evidence"><span>02</span> Evidence</a>
+            <a class="blueprint-node" href="#bp-race" aria-controls="bp-race"><span>03</span> Race control</a>
+            <a class="blueprint-node" href="#bp-teaching" aria-controls="bp-teaching"><span>04</span> Teaching</a>
+          </div>
+          <div class="blueprint-readout" aria-live="polite">
+            <section id="bp-education"><h3>George Mason University</h3><p>Computer Science with a Data Analytics minor.</p><a href="./resume.html">Read my résumé</a></section>
+            <section id="bp-evidence"><h3>Follow the decision</h3><p>I’ve worked on geospatial evaluation, payment review, and web accessibility. The Clayzer team placed first overall at AWS Breaking Barriers.</p><a href="#projects">Explore the projects</a></section>
+            <section id="bp-race"><h3>Virtu Motorsport</h3><p>I configured simulators and ran race control. Outside of work I’m drawn to cars, aviation, and photography.</p><a href="./playground.html#garage">Inspect the chassis</a></section>
+            <section id="bp-teaching"><h3>Hands-on STEM</h3><p>I taught engineering activities and mentored assistant instructors at StemFun Academy.</p><a href="./resume.html#experience">See my experience</a></section>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <section class="workbench" id="skills" aria-labelledby="skills-heading">
+      <div class="frame">
+        <header class="edition-intro">
+          <h2 class="edition-heading" id="skills-heading" data-reveal>On the workbench</h2>
+          <div><p id="skill-help">Drag a tool to rearrange the bench. With a keyboard, focus a tool and use the arrow keys.</p>
+            <button type="button" data-skills-reset hidden>Reset layout</button><span class="sr-only" role="status" data-skills-status></span></div>
+        </header>
+        <ul class="skill-bench" data-skills aria-describedby="skill-help" role="list">
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#python"></use></svg></b>Python</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#typescript"></use></svg></b>TypeScript</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#react"></use></svg></b>React</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#swift"></use></svg></b>Swift</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#postgresql"></use></svg></b>PostgreSQL</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#amazonaws"></use></svg></b>AWS</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#docker"></use></svg></b>Docker</button></li>
+          <li><button type="button"><b aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/experience/technologies.svg#playwright"></use></svg></b>Playwright</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="activity-section" id="activity" aria-labelledby="activity-heading" data-activity>
+      <div class="frame activity-inner">
+        <div><h2 class="edition-heading" id="activity-heading" data-reveal>In progress</h2><a href="https://github.com/PlutonicSauce?tab=activity">Public activity on GitHub</a></div>
+        <div>
+          <p class="activity-status" data-activity-status>Recent public activity from GitHub.</p>
+          <ol data-activity-items aria-label="Recent GitHub activity" aria-busy="false"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="playground-poster" id="project-lap" aria-labelledby="playground-link-title">
+      <div class="frame playground-poster-inner">
+        <img src="./assets/wake/surface.webp" width="1240" height="860" alt="Metal ring traced by streamlines in Wake Study" loading="lazy" decoding="async">
+        <div><h2 class="edition-heading" id="playground-link-title" data-reveal>The playground</h2><p>Fluid graphics, velocity fields, and a few things to take apart.</p><a class="field-action" href="./playground.html">Enter the playground</a></div>
+      </div>
+    </section>
+    <div class="archive">
+      <!-- other-projects:start -->
+      <section class="other-projects frame" id="other-projects" aria-labelledby="other-projects-title">
+        <div class="section-heading">
+          <h2 id="other-projects-title">Project archive</h2>
+        </div>
+        <ol aria-label="Other projects" role="list">
+          <li>
+            <h3>Outage Receipt</h3>
+            <p>A Mac power recorder and browser tool that compare when devices returned to external power with a reported restoration time.</p>
+            <p class="other-meta"><span>2026</span><span>Swift</span><span>TypeScript</span><span>Vite</span></p>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/Outage-Receipt" aria-label="GitHub for Outage Receipt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://outage-receipt.vercel.app/" aria-label="Live demo for Outage Receipt" target="_blank" rel="noopener noreferrer">Live demo</a></div>
+          </li>
+          <li>
+            <h3>Second Sun</h3>
+            <p>A scheduling prototype for shared light rooms. It compares how different booking policies divide access when the power budget drops.</p>
+            <p class="other-meta"><span>2026</span><span>TypeScript</span><span>React</span><span>Vite</span></p>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/second-sun" aria-label="GitHub for Second Sun" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://second-sun-rho.vercel.app/" aria-label="Live demo for Second Sun" target="_blank" rel="noopener noreferrer">Live demo</a></div>
+          </li>
+          <li>
+            <h3>Chronicle</h3>
+            <p>A searchable engineering memory for coding agents that links decisions, rejected approaches, and the changes that followed.</p>
+            <p class="other-meta"><span>2026</span><span>Python</span><span>FastAPI</span><span>CockroachDB</span><span>Next.js</span></p>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/chronicle" aria-label="GitHub for Chronicle" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </li>
+        </ol>
+        <details>
+          <summary>More projects</summary>
+          <ol start="4" aria-label="More projects" role="list">
+          <li>
+            <h3>Reel Ledger</h3>
+            <p>A tool that checks video and captions against delivery specs and rights contracts, then traces each check back to its source clause.</p>
+            <p class="other-meta"><span>2026</span><span>Python</span><span>Gemini</span><span>FFmpeg</span></p>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/reel-ledger" aria-label="GitHub for Reel Ledger" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </li>
+          <li>
+            <h3>Churn Prediction Pipeline</h3>
+            <p>A telecom churn project that takes customer records through feature engineering and model training to a prediction API.</p>
+            <p class="other-meta"><span>2026</span><span>Python</span><span>LightGBM</span><span>MLflow</span><span>FastAPI</span></p>
+            <div class="other-links"><a href="https://github.com/PlutonicSauce/churn-ml-pipeline" aria-label="GitHub for Churn Prediction Pipeline" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </li>
+          </ol>
+        </details>
+        <a class="archive-all" href="https://github.com/PlutonicSauce?tab=repositories">All GitHub repositories</a>
+      </section>
+      <!-- other-projects:end -->
+    </div>
+
   </main>
-  <footer><a href="#home">SESHANK ↗</a><span>© <span id="year">2026</span> Seshank</span><a class="footer-top" href="#home">BACK TO TOP ↑</a></footer>
+  <footer class="contact" id="contact">
+    <div class="frame">
+      <div class="contact-main">
+        <div>
+          <h2 data-reveal>Let’s talk.</h2>
+          <a class="contact-email" href="mailto:smallir@gmu.edu">smallir@gmu.edu</a>
+          <button type="button" class="copy-email" data-copy-email hidden>Copy email</button>
+          <span class="sr-only" data-copy-status role="status"></span>
+        </div>
+        <nav aria-label="Contact and profiles">
+          <a href="https://github.com/PlutonicSauce">GitHub</a>
+          <a href="https://www.linkedin.com/in/seshank-m/">LinkedIn</a>
+          <a href="./resume.html">Résumé</a>
+        </nav>
+      </div>
+      <div class="contact-end">
+        <span>Seshank Mallireddigari</span>
+        <a href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
