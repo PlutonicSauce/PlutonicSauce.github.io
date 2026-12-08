@@ -16,6 +16,7 @@ async function checkOpening(page) {
   const links = opening.locator('.work-index').getByRole('link');
   assert.deepEqual(await links.evaluateAll(items => items.map(item => new URL(item.href).pathname.split('/').at(-1))), ids.map(id => id + '.html'));
   if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
+    await page.waitForFunction(() => document.documentElement.dataset.effects === 'on');
     await opening.evaluate(section => {
       const top = scrollY + section.getBoundingClientRect().top;
       scrollTo({top: top + (section.offsetHeight - innerHeight) * .72, behavior: 'instant'});
@@ -179,7 +180,7 @@ async function main() {
       const palette = page.getByRole('dialog', {name:'Quick navigation'});
       await palette.getByRole('combobox').fill('Clayzer');
       await palette.getByRole('combobox').press('Enter');
-      await page.waitForURL('**/clayzer.html');
+      await page.waitForURL(url => /\/clayzer(?:\.html)?\/?$/.test(url.pathname));
       await clayzer(page);
       await checkDemo(page,'not-an-insider.html','restricted','Blocked by declared affiliation');
       await checkDemo(page,'missionpay.html','mismatch','Held for a reviewer');

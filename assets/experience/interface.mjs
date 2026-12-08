@@ -28,6 +28,7 @@ export function mountInterface(motion) {
     });
   }
 
+  mountProjectTransitions(motion);
   mountPalette();
   mountBlueprint();
   mountSkills();
@@ -40,6 +41,51 @@ export function mountInterface(motion) {
     openGarage();
     addEventListener('hashchange', openGarage);
   }
+}
+
+function mountProjectTransitions(motion) {
+  const main = document.querySelector('main');
+  if (!main || !main.animate) return;
+  const casePage = /\/(clayzer|not-an-insider|missionpay|playground)(?:\.html)?$/;
+  let outgoing;
+  let pending = false;
+
+  addEventListener('pageshow', () => {
+    pending = false;
+    outgoing?.cancel();
+  });
+
+  document.addEventListener('click', event => {
+    if (motion.matches || pending || event.defaultPrevented ||
+        event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const destination = new URL(link.href);
+    if (destination.origin !== location.origin || destination.pathname === location.pathname ||
+        (!casePage.test(location.pathname) && !casePage.test(destination.pathname))) return;
+
+    try {
+      const path = destination.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+      sessionStorage.setItem('portfolio-arrival', JSON.stringify({path, time: Date.now()}));
+    } catch {
+      return;
+    }
+    event.preventDefault();
+    pending = true;
+    outgoing = main.animate([
+      {opacity: 1, transform: 'translateY(0)'},
+      {opacity: .58, transform: 'translateY(-5px)'}
+    ], {duration: 140, easing: 'ease-in', fill: 'forwards'});
+    let dispatched = false;
+    const go = () => {
+      if (!pending || dispatched) return;
+      dispatched = true;
+      clearTimeout(timeout);
+      location.assign(destination.href);
+    };
+    const timeout = setTimeout(go, 240);
+    outgoing.finished.then(go, go);
+  });
 }
 
 const commands = [
@@ -206,8 +252,16 @@ function mountSkills() {
   list.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
-    drag.active = true;
-    drag.item.classList.add('is-dragging');
+    if (!drag.active) {
+      drag.active = true;
+      drag.item.classList.add('is-dragging');
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'tool-ghost';
+      drag.ghost.setAttribute('aria-hidden', 'true');
+      drag.ghost.append(...[...drag.button.childNodes].map(node => node.cloneNode(true)));
+      document.body.append(drag.ghost);
+    }
+    drag.ghost.style.transform = `translate3d(${event.clientX + 12}px,${event.clientY + 12}px,0)`;
     const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-skills] li');
     list.querySelector('.is-drop-target')?.classList.remove('is-drop-target');
     if (hit && hit !== drag.item) hit.classList.add('is-drop-target');
@@ -217,6 +271,7 @@ function mountSkills() {
     const drop = list.querySelector('.is-drop-target');
     if (drop && drag.active && event.type === 'pointerup') reorder(drag.item, drop);
     drag.item.classList.remove('is-dragging');
+    drag.ghost?.remove();
     drop?.classList.remove('is-drop-target');
     drag = null;
   }

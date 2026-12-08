@@ -181,6 +181,13 @@
 .skill-bench button svg { fill: currentColor; }
 .skill-bench li.is-dragging { opacity: .56; cursor: grabbing; }
 .skill-bench li.is-drop-target { box-shadow: inset 0 -3px var(--signal); background: var(--soft-surface); }
+.tool-ghost {
+  position: fixed; z-index: 8; inset: 0 auto auto 0; display: inline-flex; gap: .55rem;
+  align-items: center; pointer-events: none; padding: .6rem .8rem;
+  background: var(--paper); border: 1px solid var(--signal); color: var(--ink); font-size: .9rem;
+}
+.tool-ghost b { color: var(--signal); display: grid; }
+.tool-ghost svg { fill: currentColor; width: 18px; height: 18px; }
 
 .activity-section { background: var(--soft-surface); color: var(--ink); padding-block: var(--stage-pad); }
 .activity-inner {
@@ -296,13 +303,8 @@
 .js .floating-preview.is-visible { opacity: 1; transform: translate3d(var(--preview-x),var(--preview-y),0); }
 .floating-preview img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--wash); }
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
-::view-transition-old(root) { animation: page-out 180ms ease-in both; }
-::view-transition-new(root) { animation: page-in 340ms var(--settle) both; }
-@keyframes page-out { to { opacity: 0; transform: scale(.995); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.project-arriving main { animation: page-in 330ms var(--settle) both; }
+@keyframes page-in { from { opacity: .55; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 .theme-changing::view-transition-old(root) { animation: none; }
 .theme-changing::view-transition-new(root) { animation: theme-wave 410ms var(--settle) both; }
 @keyframes theme-wave {
