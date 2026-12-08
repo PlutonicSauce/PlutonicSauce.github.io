@@ -9,8 +9,14 @@ async function dimensions(page) {
   assert.equal(viewport[0], viewport[1], 'page has horizontal overflow');
 }
 
-async function checkFieldStory(page) {
-  const story = page.locator('.field-story');
+async function checkScrollScenes(page) {
+  const opening = page.locator('.opening-story');
+  const story = page.locator('[data-clayzer-story]');
+  const index = opening.locator('.work-index');
+  assert.deepEqual(await index.getByRole('link').evaluateAll(links => links.map(link => link.hash)), ids.map(id => '#' + id));
+  assert.equal(await opening.getByRole('heading', { name: 'They’re greenhouses.' }).count(), 0);
+  assert.ok(await story.getByRole('heading', { name: 'They’re greenhouses.' }).isVisible());
+
   const support = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
   if (!support) {
     assert.ok(await story.locator('.field-still').first().isVisible());
@@ -18,28 +24,35 @@ async function checkFieldStory(page) {
   }
 
   await page.waitForFunction(() => document.documentElement.dataset.effects === 'on');
-  const progressTo = async progress => {
-    await story.evaluate((section, fraction) => {
-      const top = window.scrollY + section.getBoundingClientRect().top;
-      window.scrollTo({ top: top + (section.offsetHeight - window.innerHeight) * fraction, behavior: 'instant' });
-    }, progress);
-  };
+  const progressTo = (scene, progress) => scene.evaluate((section, fraction) => {
+    const top = window.scrollY + section.getBoundingClientRect().top;
+    window.scrollTo({ top: top + (section.offsetHeight - window.innerHeight) * fraction, behavior: 'instant' });
+  }, progress);
   const visibleAt = (selector, opacity) => page.waitForFunction(
     ([element, expected]) => Number(getComputedStyle(document.querySelector(element)).opacity) >= expected,
     [selector, opacity]
   );
-  await progressTo(.47);
+
+  await progressTo(opening, .72);
+  await page.waitForFunction(() => {
+    const camera = document.querySelector('.opening-camera');
+    const zoom = new DOMMatrixReadOnly(getComputedStyle(camera.querySelector('img')).transform).a;
+    return camera.getBoundingClientRect().top < 2 && zoom > 1.1;
+  });
+
+  if (await page.evaluate(() => innerWidth <= 760)) {
+    assert.equal(await story.locator('.field-still:visible').count(), 2);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    return;
+  }
+
+  await progressTo(story, .37);
   await visibleAt('.field-sample', .95);
-  const camera = await story.locator('.field-camera').boundingBox();
-  assert.ok(Math.abs(camera.y) < 2, 'camera remains pinned while the visitor scrolls');
-  const zoom = await story.locator('.field-landscape img').evaluate(image =>
-    new DOMMatrixReadOnly(getComputedStyle(image).transform).a);
-  assert.ok(zoom > 2, 'the wide aerial photograph zooms into the case');
-  await progressTo(.96);
+  assert.equal(await story.locator('.field-camera').evaluate(camera => getComputedStyle(camera).position), 'sticky');
+  await progressTo(story, .97);
   await visibleAt('.field-report', .95);
-  await progressTo(.47);
+  await progressTo(story, .37);
   await visibleAt('.field-sample', .95);
-  assert.ok(await story.getByRole('heading', { name: 'They’re greenhouses.' }).count());
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 }
 
@@ -139,7 +152,7 @@ async function main() {
   });
   try {
     await withPage(browser, { viewport: { width: 1440, height: 900 } }, async page => {
-      await checkFieldStory(page);
+      await checkScrollScenes(page);
       await checkLap(page);
       await openStudy(page);
       await page.locator('[data-flow="ready"]').waitFor();
@@ -154,7 +167,7 @@ async function main() {
       assert.ok(await page.getByRole('button', { name: 'Print or save as PDF' }).isVisible());
     });
     await withPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
-      await checkFieldStory(page);
+      await checkScrollScenes(page);
       const game = page.locator('#project-lap');
       await game.getByRole('button', { name: 'Start lap' }).tap();
       const drive = game.getByRole('button', { name: 'Drive', exact: true });
@@ -175,7 +188,8 @@ async function main() {
     });
     await withPage(browser, { viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' }, async page => {
       assert.ok(await page.locator('.field-still').first().isVisible());
-      assert.equal(await page.locator('.field-camera').evaluate(camera => getComputedStyle(camera).position), 'absolute');
+      assert.equal(await page.locator('.opening-camera').evaluate(camera => getComputedStyle(camera).position), 'absolute');
+      assert.equal(await page.locator('.field-camera').isVisible(), false);
       await openStudy(page);
       assert.equal(await page.locator('[data-flow="ready"]').count(), 0);
       assert.equal(await page.locator('.scene-guide').isVisible(), false);
