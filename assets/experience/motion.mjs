@@ -21,6 +21,7 @@ export function mountMotion(motion) {
   let previewLink = null;
   let focusedPreview = null;
   let frame = 0;
+  let previewFrame = 0;
 
   function clearMagnet() {
     magnet?.style.removeProperty('--magnet-x');
@@ -68,7 +69,8 @@ export function mountMotion(motion) {
     cursor.classList.remove('is-visible', 'is-pressed');
     showPreview(null);
     cancelAnimationFrame(frame);
-    frame = 0;
+    cancelAnimationFrame(previewFrame);
+    frame = previewFrame = 0;
   }
 
   addEventListener('pointermove', event => {
@@ -118,7 +120,18 @@ export function mountMotion(motion) {
   });
   addEventListener('scroll', () => {
     clearMagnet();
-    if (previewLink) showPreview(null);
+    if (previewFrame || (!aim && !focusedPreview)) return;
+    previewFrame = requestAnimationFrame(() => {
+      previewFrame = 0;
+      if (focusedPreview) {
+        const rect = focusedPreview.getBoundingClientRect();
+        showPreview(rect.bottom > 0 && rect.top < innerHeight ? focusedPreview : null,
+          rect.right - 35, rect.top + rect.height / 2);
+      } else if (aim) {
+        const link = document.elementFromPoint(aim.x, aim.y)?.closest('[data-preview]');
+        showPreview(link, aim.x, aim.y);
+      }
+    });
   }, {passive: true});
 
   mountSpringScroll(motion);

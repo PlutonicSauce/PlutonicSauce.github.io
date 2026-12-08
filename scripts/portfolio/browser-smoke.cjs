@@ -162,7 +162,9 @@ async function main() {
       assert.ok(await page.locator('.ink-cursor.is-visible').count());
       await page.mouse.wheel(0, 500);
       await page.waitForFunction(() => scrollY > 350);
-      await page.locator('.work-index a').first().hover();
+      const firstProject = page.locator('.work-index a').first();
+      await firstProject.scrollIntoViewIfNeeded();
+      await firstProject.hover();
       await page.locator('.floating-preview.is-visible').waitFor();
       await page.getByRole('link', {name:/Race control/}).click();
       assert.ok(await page.getByRole('heading', {name:'Virtu Motorsport'}).isVisible());

@@ -23,18 +23,11 @@ export function mountInterface(motion) {
       const transition = document.startViewTransition(apply);
       const done = () => root.classList.remove('theme-changing');
       transition.ready.catch(() => {});
+      transition.updateCallbackDone.catch(() => {});
       transition.finished.then(done, done);
     });
   }
 
-  const share = event => {
-    const transition = event.viewTransition;
-    if (!transition) return;
-    transition.ready.catch(() => {});
-    if (motion.matches) transition.skipTransition();
-  };
-  addEventListener('pageswap', share);
-  addEventListener('pagereveal', share);
   mountPalette();
   mountBlueprint();
   mountSkills();
